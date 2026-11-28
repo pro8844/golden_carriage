@@ -9,16 +9,24 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="theme-color" content="#b5452a">
   <script>
-    // 할로윈 기간(10/20~11/1)에는 할로윈 테마. 미리보기: ?theme=halloween / ?theme=autumn
+    // 할로윈(10/20~11/1) · 크리스마스(11/25~12/31) 기간에는 자동으로 테마가 바뀌어요.
+    // 미리보기: ?theme=halloween / ?theme=christmas / ?theme=autumn
     (function () {
       try {
         var p = new URLSearchParams(location.search).get('theme');
         var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
         var hw = (m === 10 && day >= 20) || (m === 11 && day <= 1);
-        if (p === 'halloween') hw = true; else if (p === 'autumn') hw = false;
+        var xm = (m === 11 && day >= 25) || m === 12;
+        if (p === 'halloween') { hw = true; xm = false; }
+        else if (p === 'christmas') { xm = true; hw = false; }
+        else if (p === 'autumn') { hw = false; xm = false; }
+        var tc = document.querySelector('meta[name="theme-color"]');
         if (hw) {
           document.documentElement.classList.add('hw');
-          var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = '#2a1640';
+          if (tc) tc.content = '#2a1640';
+        } else if (xm) {
+          document.documentElement.classList.add('xm');
+          if (tc) tc.content = '#1f5a3a';
         }
       } catch (e) {}
     })();
@@ -1571,6 +1579,76 @@
     @keyframes fxFlap { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
     @media (prefers-reduced-motion: reduce) { #shipFx .fx-bat { display: none; } }
 
+
+    /* ===== 크리스마스 테마 (11/25~12/31 자동, ?theme=christmas 로 미리보기) ===== */
+    :root.xm {
+      --color-bg: #f5f1ea; --color-fg: #23281f; --color-border: #e3dccf; --color-text-secondary: #5f6a5a;
+      --color-card: #fffdf8; --color-muted: #5f6a5a; --color-maple: #c0262d; --color-burnt-orange: #d4473a;
+      --color-mustard: #d4a62a; --color-olive: #1f6b45; --color-accent: #c0262d; --color-accent-light: #fdf0ee;
+      --color-badge-new: #d4a62a; --color-badge-out: #1f6b45; --color-bar: rgba(253, 251, 246, 0.94);
+      --grain-1: rgba(31, 107, 69, 0.07); --grain-2: rgba(192, 38, 45, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root.xm:not([data-theme="light"]) {
+        --color-bg: #0f1a14; --color-fg: #f3f0e6; --color-border: #24382c; --color-text-secondary: #a9bba9;
+        --color-card: #17261d; --color-muted: #a9bba9; --color-maple: #ef4b4f; --color-burnt-orange: #f06a5a;
+        --color-mustard: #f0c75a; --color-olive: #5fbf86; --color-accent: #ef4b4f; --color-accent-light: #233a2c;
+        --color-bar: rgba(15, 26, 20, 0.94); --grain-1: rgba(60, 160, 100, 0.08); --grain-2: rgba(230, 70, 70, 0.06);
+      }
+    }
+    :root.xm[data-theme="dark"] {
+      --color-bg: #0f1a14; --color-fg: #f3f0e6; --color-border: #24382c; --color-text-secondary: #a9bba9;
+      --color-card: #17261d; --color-muted: #a9bba9; --color-maple: #ef4b4f; --color-burnt-orange: #f06a5a;
+      --color-mustard: #f0c75a; --color-olive: #5fbf86; --color-accent: #ef4b4f; --color-accent-light: #233a2c;
+      --color-bar: rgba(15, 26, 20, 0.94);
+    }
+    .xm .header {
+      background:
+        radial-gradient(circle at 12% 30%, rgba(255,255,255,.85) 0 1.6px, transparent 2.4px),
+        radial-gradient(circle at 34% 72%, rgba(255,255,255,.7) 0 1.3px, transparent 2px),
+        radial-gradient(circle at 58% 22%, rgba(255,255,255,.8) 0 1.8px, transparent 2.6px),
+        radial-gradient(circle at 76% 64%, rgba(255,255,255,.65) 0 1.2px, transparent 2px),
+        radial-gradient(circle at 90% 34%, rgba(255,255,255,.8) 0 1.5px, transparent 2.3px),
+        linear-gradient(135deg, #0f3d26 0%, #1f6b45 48%, #a81f2a 100%);
+      border-bottom: 4px solid transparent;
+      border-image: repeating-linear-gradient(90deg, #ffffff 0 10px, #c0262d 10px 20px) 4;
+    }
+    .xm .header-subtitle { color: rgba(255, 250, 240, .93); }
+    .xm .header-tagline { color: #ffe08a; font-style: normal; font-weight: 500; }
+    .xm .header-title { text-shadow: 0 2px 0 rgba(0,0,0,.3), 0 0 14px rgba(255, 220, 120, .45); }
+    .xm .header-leaf { filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+    .xm-hat { position: absolute; left: 6px; top: -11px; width: 42px; height: 31px; pointer-events: none; z-index: 2; transform: rotate(-14deg); animation: bobbing 3s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .xm-hat { animation: none; } }
+    .xm .chip.active { background: linear-gradient(135deg, #c0262d, #1f6b45); border-color: transparent; }
+    .xm .category-header::before { content: '🎄 '; }
+    .xm .thumb-wrap.noimg::after, .xm .cart-item-thumb .thumb-wrap.noimg::after { content: "🎁"; }
+    /* 은은하게 내리는 눈 */
+    .xm-snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+    .xm-snow i { position: absolute; top: -12px; width: var(--d, 6px); height: var(--d, 6px); border-radius: 50%;
+      background: #fff; opacity: var(--o, .8); box-shadow: 0 0 3px rgba(180, 200, 220, .7);
+      animation: xmFall var(--t, 12s) linear var(--dl, 0s) infinite; }
+    :root.xm:not([data-theme="dark"]) .xm-snow i { background: #ffffff; box-shadow: 0 0 2px rgba(120, 150, 170, .9); }
+    @keyframes xmFall { 0% { transform: translate3d(0, -12px, 0); } 50% { transform: translate3d(var(--sw, 20px), 50vh, 0); } 100% { transform: translate3d(0, 105vh, 0); } }
+    @media (prefers-reduced-motion: reduce) { .xm-snow { display: none; } }
+    html.xm #shipFx { background: linear-gradient(180deg, #0b1c33 0%, #1c3a5e 45%, #3a5f84 58%, #e9f0f5 58.2%, #cfdbe4 100%); }
+    html.xm #shipFx .fx-sun { background: radial-gradient(circle, #fffbea 0 45%, #fff0b8 46% 60%, rgba(255,240,180,0) 63%); }
+    html.xm #shipFx .fx-hills { filter: brightness(1.9) saturate(.15) hue-rotate(160deg); }
+    html.xm #shipFx .fx-title { color: #ffe08a; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+    html.xm #shipFx .fx-title small { color: #f3f7fb; }
+    html.xm #shipFx .fx-puff { background: #ffffff; }
+    html.xm #shipFx .fx-road { background: repeating-linear-gradient(90deg, #c0262d 0 34px, transparent 34px 70px); opacity: .35; }
+    html.xm #shipFx .fx-done { background: rgba(255, 253, 248, .97); color: #23281f; border: 2px solid #c0262d; box-shadow: 0 0 0 4px rgba(31, 107, 69, .2), 0 18px 50px rgba(0, 0, 0, .35); }
+    html.xm #shipFx .fx-done b { color: #c0262d; }
+    html.xm #shipFx .fx-done p { color: #3b4636; }
+    html.xm #shipFx .fx-done .fx-hint { color: #6f7b69; }
+    html.xm #shipFx .fx-done .fx-xm-sub { font-size: 13px; color: #1f6b45; margin-top: 4px; }
+    html.xm #shipFx .fx-done .ring { stroke: #1f6b45; }
+    html.xm #shipFx .fx-done .tick { stroke: #c0262d; }
+    html.xm #shipFx .fx-sound { background: rgba(255,255,255,.2); color: #ffe08a; }
+    #shipFx .fx-flake { position: absolute; top: -6%; width: calc(3.2vmin * var(--s, 1)); height: calc(3.2vmin * var(--s, 1)); animation: fxFlake linear both; }
+    @keyframes fxFlake { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(-30vw, 110vh) rotate(var(--r, 360deg)); opacity: .9; } }
+    @media (prefers-reduced-motion: reduce) { #shipFx .fx-flake { display: none; } }
+
     /* ===== 이번 달 추천 (온라인 최저가 비교) ===== */
     .rec-box { margin: 4px 0 14px; }
     .rec-box[hidden] { display: none; }
@@ -1842,6 +1920,47 @@
       "가을의 끝, 할로윈의 시작",
       "까만 고양이도 추천하는 오늘의 간식"
     ];
+    const IS_XM = document.documentElement.classList.contains('xm');
+    const XM_TAGLINES = [
+      "메리 크리스마스! 선물 같은 장보기 되세요",
+      "산타보다 먼저 도착하는 황금마차",
+      "루돌프 코처럼 빨간 특가를 찾아요",
+      "트리 아래 선물처럼 장바구니 채우기",
+      "하얀 눈 내리는 날엔 따끈한 어묵탕",
+      "징글벨 울리며 주문 출발!",
+      "올해도 수고한 우리 가족에게 작은 선물",
+      "크리스마스 파티 간식, 미리 챙겨 볼까요?",
+      "양말 속에 쏙 들어갈 작은 간식 하나",
+      "눈사람도 반한 군마트 가격이에요",
+      "포근한 겨울, 장바구니도 따뜻하게",
+      "한 해의 끝, 고마운 마음을 담아요",
+      "케이크엔 생크림, 장바구니엔 알뜰함",
+      "썰매처럼 빠른 텔레그램 주문",
+      "호호 불며 마시는 코코아 한 잔 어때요?",
+      "반짝이는 트리처럼 환한 하루 되세요",
+      "산타 할아버지도 알뜰 쇼핑 중",
+      "가족 모두 Merry Christmas!",
+      "겨울밤 간식은 황금마차에서",
+      "새해 준비도 하나씩 차근차근"
+    ];
+    // 크리스마스: 머리글 나뭇잎 → 트리·눈송이·선물, 마스코트에 산타 모자, 은은한 눈
+    if (IS_XM) {
+      try {
+        const deco = ['🎄', '❄️', '🎁', '⭐', '❄️', '🔔', '🎄', '❄️'];
+        document.querySelectorAll('.header-leaf').forEach((el, i) => { el.textContent = deco[i % deco.length]; });
+        const foot = document.querySelector('.decorative-footer'); if (foot) foot.textContent = '🎄 · ⛄ · 🎁';
+        const row = document.querySelector('.header-title-row');
+        if (row) row.insertAdjacentHTML('afterbegin', '<svg class="xm-hat" viewBox="0 0 46 34" aria-hidden="true"><path d="M7 25 Q12 6 30 3 Q40 2 41 14 L36 14 Q34 9 29 10 Q22 13 21 25 Z" fill="#c0262d" stroke="#8a1820" stroke-width="1.2" stroke-linejoin="round"/><rect x="3" y="23" width="25" height="8" rx="4" fill="#fff" stroke="#e1e6ea" stroke-width="1"/><circle cx="39" cy="16" r="5" fill="#fff" stroke="#e1e6ea" stroke-width="1"/></svg>');
+        if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          let flakes = '';
+          for (let i = 0; i < 26; i++) {
+            const d = (3 + Math.random() * 5).toFixed(1);
+            flakes += `<i style="left:${(Math.random() * 100).toFixed(1)}%;--d:${d}px;--o:${(0.45 + Math.random() * 0.45).toFixed(2)};--t:${(9 + Math.random() * 10).toFixed(1)}s;--dl:-${(Math.random() * 18).toFixed(1)}s;--sw:${Math.round(-30 + Math.random() * 60)}px"></i>`;
+          }
+          document.body.insertAdjacentHTML('beforeend', `<div class="xm-snow" aria-hidden="true">${flakes}</div>`);
+        }
+      } catch (_) {}
+    }
     // 할로윈: 머리글 나뭇잎 → 호박·박쥐·유령, 마스코트에 마녀 모자
     if (IS_HW) {
       try {
@@ -1857,7 +1976,7 @@
     (function setRandomTagline() {
       try {
         const el = document.getElementById('headerTagline');
-        const TAGLINES_NOW = IS_HW ? HW_TAGLINES : TAGLINES;
+        const TAGLINES_NOW = IS_HW ? HW_TAGLINES : (IS_XM ? XM_TAGLINES : TAGLINES);
         if (!el || !TAGLINES_NOW.length) return;
         let last = -1;
         try { const v = parseInt(localStorage.getItem('hm_tag'), 10); if (Number.isInteger(v)) last = v; } catch (_) {}
@@ -3351,7 +3470,12 @@
       fxMaster.gain.value = 0.55;
       const t0 = fxCtx.currentTime + 0.05;
       const hw = document.documentElement.classList.contains('hw');
-      if (hw) {
+      const xm = document.documentElement.classList.contains('xm');
+      if (xm) {
+        // 크리스마스: 징글벨 첫 소절 (미미미 미미미 미솔도레미)
+        const E = 1318.5, G = 1568, C = 1046.5, D = 1174.7;
+        [[0, E], [0.12, E], [0.24, E, 1]].forEach(([d, f]) => fxTone(t0 + d, f, 0.18, 'triangle', 0.13));
+      } else if (hw) {
         // 할로윈: 우~ 유령 소리 + 박쥐 날갯짓
         const o = fxCtx.createOscillator(), g = fxCtx.createGain(), lfo = fxCtx.createOscillator(), lg = fxCtx.createGain();
         o.type = 'sine'; o.frequency.setValueAtTime(560, t0); o.frequency.exponentialRampToValueAtTime(330, t0 + 0.9);
@@ -3370,7 +3494,13 @@
       // 슈웅~ 질주
       fxNoiseHit(t0 + 1.95, 0.7, 350, 1.4, 0.45, 2600);
       // 딩동댕 도착 (할로윈은 으스스한 단조)
-      (hw ? [880, 1046.5, 1318.5, 1760] : [1046.5, 1318.5, 1568, 2093]).forEach((f, i) => fxTone(t0 + 2.8 + i * 0.11, f, 0.7, 'triangle', 0.16));
+      if (xm) {
+        // 도착: 미솔도레미~ + 종소리
+        [[0, 1318.5], [0.13, 1568], [0.26, 1046.5], [0.39, 1174.7], [0.52, 1318.5]].forEach(([d, f], i) => fxTone(t0 + 2.75 + d, f, i === 4 ? 0.8 : 0.16, 'triangle', 0.15));
+        [3.3, 3.45].forEach(d => { fxTone(t0 + d, 2637, 0.6, 'sine', 0.06); fxTone(t0 + d + 0.04, 3951, 0.5, 'sine', 0.04); });
+      } else {
+        (hw ? [880, 1046.5, 1318.5, 1760] : [1046.5, 1318.5, 1568, 2093]).forEach((f, i) => fxTone(t0 + 2.8 + i * 0.11, f, 0.7, 'triangle', 0.16));
+      }
     }
     const FX_LEAF_COLORS = document.documentElement.classList.contains('hw')
       ? ['#ff7a1a', '#ffb347', '#9b6bc9', '#ff9a3c', '#c9b6dc']
@@ -3407,6 +3537,18 @@
         '<ellipse cx="13.5" cy="26" rx="16" ry="4.2" fill="#2b1840" stroke="#7a4aa0" stroke-width="1"/><rect x="6" y="20" width="15" height="3.2" rx="1" fill="#ff7a1a"/></g>')
       .replace('stop-color="#c8462a"/><stop offset="1" stop-color="#e2672f"', 'stop-color="#4b2a6b"/><stop offset="1" stop-color="#7a3fa0"')
       .replace('fill="#fff4e2" stroke="#c8462a"', 'fill="#f3e8ff" stroke="#4b2a6b"');
+    // 크리스마스 마차: 선물상자는 초록 포장, 단풍잎 → 작은 트리, 차양 → 빨강·하양 줄무늬
+    const FX_CART_SVG_XM = FX_CART_SVG
+      .replace('<rect x="56" y="10" width="34" height="26" rx="4" fill="#d8a26a" stroke="#8a5a2c"', '<rect x="56" y="10" width="34" height="26" rx="4" fill="#1f6b45" stroke="#0f3d26"')
+      .replace(/<path d="M58 22 L90 18 M74 11 L75 35" stroke="#c8462a"/, '<path d="M58 22 L90 18 M74 11 L75 35" stroke="#ffd86b"')
+      .replace(/(<path d="M70 9[^>]*?)stroke="#c8462a"/, '$1stroke="#ffd86b"')
+      .replace(/<path d="M36 14c3 6[^>]*\/>/,
+        '<g transform="translate(26 4)"><path d="M12 2 L22 16 L17 16 L24 26 L0 26 L7 16 L2 16 Z" fill="#1f6b45" stroke="#0f3d26" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<rect x="10" y="26" width="4" height="5" fill="#6b3d22"/><path d="M12 -3 l1.6 3.4 3.7 .4 -2.8 2.5 .8 3.6 -3.3 -1.9 -3.3 1.9 .8 -3.6 -2.8 -2.5 3.7 -.4z" fill="#ffd86b"/>' +
+        '<circle cx="8" cy="20" r="1.8" fill="#c0262d"/><circle cx="16" cy="13" r="1.6" fill="#ffd86b"/><circle cx="17" cy="22" r="1.8" fill="#fff"/></g>')
+      .replace('stop-color="#c8462a"/><stop offset="1" stop-color="#e2672f"', 'stop-color="#a81f2a"/><stop offset="1" stop-color="#d63a3f"')
+      .replace('fill="#fff4e2" stroke="#c8462a"', 'fill="#ffffff" stroke="#a81f2a"');
+    const FX_FLAKE = '<path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9M10 1l-2 2M10 1l2 2M10 19l-2-2M10 19l2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
     const FX_BAT = '<path d="M20 9c-2-4-6-6-11-5 2 1 3 4 2 6-3-1-6 0-8 2 4 0 7 1 9 4 2-2 5-3 8-2 3-1 6 0 8 2 2-3 5-4 9-4-2-2-5-3-8-2-1-2 0-5 2-6-5-1-9 1-11 5z" fill="currentColor"/><circle cx="18" cy="9" r=".9" fill="#ffb347"/><circle cx="22" cy="9" r=".9" fill="#ffb347"/>';
     function fxHills(color, peaks) {
       // 이어 붙여도 끊기지 않는 언덕 (양 끝 높이가 같아요)
@@ -3432,13 +3574,19 @@
       el.setAttribute('role', 'alertdialog');
       el.setAttribute('aria-label', '주문 전달 완료');
       const hw = document.documentElement.classList.contains('hw');
+      const xm = document.documentElement.classList.contains('xm');
       let leaves = '';
+      if (xm) {
+        for (let i = 0; i < 22; i++) {
+          leaves += `<svg class="fx-flake" viewBox="0 0 20 20" style="left:${10 + Math.random() * 100}%;animation-duration:${2.6 + Math.random() * 2}s;animation-delay:${(Math.random() * 2).toFixed(2)}s;--s:${(0.6 + Math.random() * 0.9).toFixed(2)};--r:${200 + Math.floor(Math.random() * 300)}deg">${FX_FLAKE}</svg>`;
+        }
+      }
       if (hw) {
         for (let i = 0; i < 9; i++) {
           leaves += `<svg class="fx-bat" viewBox="0 0 40 20" style="top:${8 + Math.random() * 38}%;color:${i % 3 ? '#1b1026' : '#3b1d5c'};animation-duration:${2.4 + Math.random() * 1.6}s;animation-delay:${(Math.random() * 1.8).toFixed(2)}s;--s:${(0.7 + Math.random() * 0.8).toFixed(2)}"><g class="fx-flap">${FX_BAT}</g></svg>`;
         }
       }
-      for (let i = 0; i < (hw ? 6 : 12); i++) {
+      for (let i = 0; i < (xm ? 0 : hw ? 6 : 12); i++) {
         const c = FX_LEAF_COLORS[i % FX_LEAF_COLORS.length];
         leaves += `<svg class="fx-leaf" viewBox="0 0 20 20" style="left:${30 + Math.random() * 80}%;animation-duration:${2.2 + Math.random() * 1.8}s;animation-delay:${(Math.random() * 1.6).toFixed(2)}s;--r:${300 + Math.floor(Math.random() * 500)}deg"><path d="M10 1c2 4 6 5 9 4-1 3-1 6 2 8-4 1-6 3-7 6l-4-4-4 4c-1-3-3-5-7-6 3-2 3-5 2-8 3 1 7 0 9-4z" fill="${c}"/></svg>`;
       }
@@ -3449,17 +3597,17 @@
         <div class="fx-hills fx-near">${fxHills('#d99a55', [[30, 18], [72, 30]])}</div>
         <div class="fx-road"></div>
         ${leaves}
-        <div class="fx-title">${hw ? '🎃 황금마차 출발!' : '황금마차 출발!'}<small>${who}주문을 싣고 ${hw ? '달빛 아래 ' : ''}달려가요</small></div>
+        <div class="fx-title">${hw ? '🎃 황금마차 출발!' : xm ? '🎄 황금마차 출발!' : '황금마차 출발!'}<small>${who}주문을 싣고 ${hw ? '달빛 아래 ' : xm ? '눈길을 ' : ''}달려가요</small></div>
         <div class="fx-cart"><div class="fx-tilt"><div class="fx-bob">
           <div class="fx-speed"><i></i><i></i><i></i></div>
-          ${hw ? FX_CART_SVG_HW : FX_CART_SVG}
+          ${hw ? FX_CART_SVG_HW : xm ? FX_CART_SVG_XM : FX_CART_SVG}
           <span class="fx-puff" style="left:6%"></span><span class="fx-puff" style="left:2%"></span><span class="fx-puff" style="left:10%"></span>
         </div></div></div>
         <div class="fx-done">
           <svg viewBox="0 0 80 80"><circle class="ring" cx="40" cy="40" r="34" fill="none" stroke="#d8a23a" stroke-width="6" stroke-linecap="round" transform="rotate(-90 40 40)"/>
           <path class="tick" d="M24 41 l11 11 l21 -23" fill="none" stroke="#b5452a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <b>${hw ? '주문 전달 완료 🎃' : '주문 전달 완료'}</b>
-          ${hw ? '<p class="fx-hw-sub">Happy Halloween! 🍬 달콤하게 배달할게요</p>' : ''}
+          <b>${hw ? '주문 전달 완료 🎃' : xm ? '주문 전달 완료 🎁' : '주문 전달 완료'}</b>
+          ${hw ? '<p class="fx-hw-sub">Happy Halloween! 🍬 달콤하게 배달할게요</p>' : xm ? '<p class="fx-xm-sub">Merry Christmas! 🎄 선물처럼 배달할게요</p>' : ''}
           <p>${who}${info.kinds}종 · ${escapeHtml(info.qty)} · ${info.total.toLocaleString('ko-KR')}원</p>
           ${info.note ? `<p class="fx-hint" style="color:#b5452a">${escapeHtml(info.note)}</p>` : ''}
           <p class="fx-hint">화면을 누르면 닫혀요</p>
