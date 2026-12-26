@@ -20,19 +20,25 @@ byId('choiceGrid').onclick = e => {
   byId('mascots').close();
 };
 
+// 문자열은 원본 분류와 정확히 일치해야 하고, 정규식은 분류와 상품명을 함께 검색합니다.
 const groups = [
   ['과자·간식', /과자|스낵|비스킷|초코|초콜릿|사탕|젤리|쿠키|감자칩|파이|간식|빼빼로|캔디|크래커/],
   ['라면·면류', /라면|면류|비빔면|짜장|사발면|컵면|국수|우동|볶음면|쫄면|짜파게티|육개장|너구리/],
   ['음료·생수', /음료|생수|주스|쥬스|사이다|콜라|탄산|이온수|먹는샘물|삼다수|밀키스|포카리/],
-  ['화장품', /화장품|뷰티|스킨|마스크팩|크림(?!빵|치즈|맛|파이)|에센스|로션|선크림|썬크림|세럼|앰플|토너|클렌징|립밤/],
+  ['화장품', '화장품·뷰티'],
   ['헤어·바디', /샴푸|린스|컨디셔너|트리트먼트|바디|보디|헤어|비누|워시/],
   ['건강식품', /건강식품|건강기능|비타민|영양제|유산균|홍삼|오메가|루테인|프로바이오|마그네슘/],
   ['냉동식품', /냉동|만두|치킨|너겟|돈까스|돈가스|핫도그|피자|볶음밥/],
   ['커피·차', /커피|카페라떼|아메리카노|카누|맥심|티백|녹차|보리차|유자차|커피믹스|홍차|둥굴레/],
   ['생활용품', /생활|주방|세탁|세제|유연제|화장지|휴지|티슈|치약|칫솔|면도|수건|위생|청소/],
   ['주류', /주류|맥주|소주|막걸리|와인|위스키/]
-];
-document.querySelector('.shortcuts').innerHTML = groups.map(([name],i) =>
+].map(([name, rule]) => ({
+  name,
+  matches: typeof rule === 'string'
+    ? item => item.c === rule
+    : item => rule.test(item.c + ' ' + item.n)
+}));
+document.querySelector('.shortcuts').innerHTML = groups.map(({name},i) =>
   `<button data-action="quick-${i}"><span style="--x:${i%5*25}%;--y:${i<5?0:100}%"></span>${name}</button>`).join('');
 
 const hero = document.querySelector('.hero');
@@ -110,6 +116,48 @@ function setView(action) {
     else button.removeAttribute('aria-current');
   });
 }
+
+// 방문 기록에는 번호만 남기고 검색어와 상품 분류는 현재 탭의 메모리에 보관합니다.
+const storePages = [];
+let pageIndex = 0;
+history.replaceState({hmPage: pageIndex}, '');
+
+function storeSnapshot() {
+  return {
+    view, quickGroup, currentFilter, searchQuery, currentSort, catsAll,
+    categories: [...selectedCats], count: displayedCount, slide, y: window.scrollY
+  };
+}
+function pushStorePage(previous, replaceOverlay = false) {
+  const state = {hmPage: pageIndex + 1};
+  if (replaceOverlay) history.replaceState(state, '');
+  else history.pushState(state, '');
+  storePages[pageIndex] = previous;
+  pageIndex++;
+  storePages.length = pageIndex;
+}
+function restoreStorePage(index) {
+  const page = storePages[index];
+  if (!page || index === pageIndex) return;
+  clearTimeout(searchTimeout);
+  storePages[pageIndex] = storeSnapshot();
+  pageIndex = index;
+  setView(page.view);
+  showSlide(page.slide);
+  quickGroup = page.quickGroup;
+  currentFilter = page.currentFilter;
+  search.value = searchQuery = page.searchQuery;
+  byId('sort').value = currentSort = page.currentSort;
+  if (unlocked) {
+    catsAll = page.catsAll;
+    selectedCats = new Set(page.categories);
+    // renderProducts는 호출할 때 한 페이지를 추가합니다.
+    displayedCount = Math.max(0, page.count - ITEMS_PER_PAGE);
+    applyFiltersAndSort();
+  }
+  window.scrollTo(0, page.y);
+}
+
 function navigateStore(action) {
   clearTimeout(searchTimeout);
   if (action === 'mascot') return byId('mascots').showModal();
@@ -129,11 +177,13 @@ function navigateStore(action) {
     if (currentFilter === 'cart' || quickGroup || searchQuery) navigateStore('all');
     return openCatSheet();
   }
+  // 같은 화면을 다시 선택하거나 검색어를 고칠 때는 기록을 늘리지 않습니다.
+  if (action !== view) pushStorePage(storeSnapshot());
   setView(action);
   searchQuery = action === 'search' ? search.value.trim() : '';
   search.value = searchQuery;
   currentFilter = ['new','out','wish','cart'].includes(action) ? action : 'all';
-  quickGroup = action.startsWith('quick-') ? groups[Number(action.slice(6))][1] : null;
+  quickGroup = action.startsWith('quick-') ? groups[Number(action.slice(6))] : null;
   if (unlocked) {
     if (action === 'home') {
       const saved = getFromStorage('hm_cats2',null);
@@ -154,7 +204,7 @@ function navigateStore(action) {
 }
 function syncListing() {
   const titles = {new:'신상품',out:'영외상품',wish:'찜한 상품',cart:'담은 상품'};
-  const title = quickGroup ? groups.find(g => g[1] === quickGroup)[0] : titles[currentFilter];
+  const title = quickGroup ? quickGroup.name : titles[currentFilter];
   byId('listTitle').textContent = searchQuery ? '“' + searchQuery + '” 검색 결과' : title || (catsAll ? '전체상품' : '선택한 분류');
   byId('resetList').hidden = !title && !searchQuery && catsAll;
   byId('catRow').hidden = currentFilter === 'cart';

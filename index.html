@@ -1329,8 +1329,8 @@
     // ========== CONFIG ==========
     let ORDER_PHONE = '';   // 암호화된 데이터에서 불러옴
     let ORDER_NAME = '';    // 암호화된 데이터에서 불러옴
-    const APP_VERSION = 'v5.0';      // 화면 아래 모퉁이에 표시되는 버전
-    const APP_BUILD = '2026-12-26';
+    const APP_VERSION = 'v5.0.1';      // 화면 아래 모퉁이에 표시되는 버전
+    const APP_BUILD = '2026-12-27';
 
     // ---- 소주·맥주 박스 주문 규칙 (직접 고쳐 쓰는 표) ----
     // 주류(분류 '주류') 중 가격 3,000원 미만인 소주·맥주에만 적용돼요.
@@ -1740,7 +1740,7 @@
     // 검색어 + 필터 칩 조건
     function passesBase(item) {
       if (currentFilter === 'wish' && !wishes.has(item.id)) return false;
-      if (quickGroup && !quickGroup.test(item.c + ' ' + item.n)) return false;
+      if (quickGroup && !quickGroup.matches(item)) return false;
       if (searchQuery && !smartSearch(searchQuery, item)) return false;
       if (currentFilter === 'new' && !item.new) return false;
       if (currentFilter === 'out' && !item.out) return false;
@@ -1937,12 +1937,14 @@
       overlayStack.splice(i, 1);
       consumeOverlayEntry(delay);
     }
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', event => {
       if (ignorePops > 0) { ignorePops--; return; }
       const name = overlayStack.pop();
-      if (!name) return;
-      const hide = overlayHiders[name];
-      if (hide) hide();
+      if (name) {
+        overlayHiders[name]?.();
+        return;
+      }
+      if (event.state?.hmPage != null) restoreStorePage(event.state.hmPage);
     });
 
     // ---------- 본문 스크롤 잠금 (시트·팝업이 열려 있는 동안) ----------
@@ -3328,15 +3330,21 @@
       const wasOpen = sheet.classList.contains('open');
       sheet.classList.remove('open');
       unlockBody('cats');
-      if (wasOpen && commitDraftCats()) {
+      if (!wasOpen) return false;
+      const previous = storeSnapshot();
+      if (commitDraftCats()) {
+        // 적용 버튼으로 닫으면 분류 창의 기록을 새 목록으로 교체합니다.
+        pushStorePage(previous, history.state?.hmOverlay === 'cats');
         if (view === 'home' || view === 'special') setView('categories');
         displayedCount = 0;
         applyFiltersAndSort({ keepTop: true });
+        return true;
       }
+      return false;
     }
     function closeCatSheet() {
-      hideCatSheet();
-      popOverlay('cats');
+      if (hideCatSheet()) overlayStack.pop();
+      else popOverlay('cats');
     }
     overlayHiders.cats = hideCatSheet;
     function onCatChange(e) {
@@ -3466,7 +3474,7 @@
       location.reload();
     }
   </script>
-  <script src="assets/store.js"></script>
+  <script src="assets/store.js?v=5.0.1"></script>
   <script src="assets/orders.js"></script>
   <script>
     (async () => {
