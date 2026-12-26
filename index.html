@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <title>황금마차</title>
-  <link rel="icon" href="mascot.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#b5452a">
+  <title>황금마차 | 우리 가족 군마트</title>
+  <link rel="icon" href="assets/rocket.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="icon-192.png?v=5">
+  <meta name="theme-color" content="#ffffff">
   <script>
     // 할로윈(10/20~11/1) · 크리스마스(11/25~12/31) 기간에는 자동으로 테마가 바뀌어요.
     // 미리보기: ?theme=halloween / ?theme=christmas / ?theme=autumn
@@ -20,13 +20,13 @@
         if (p === 'halloween') { hw = true; xm = false; }
         else if (p === 'christmas') { xm = true; hw = false; }
         else if (p === 'autumn') { hw = false; xm = false; }
-        var tc = document.querySelector('meta[name="theme-color"]');
+
         if (hw) {
           document.documentElement.classList.add('hw');
-          if (tc) tc.content = '#2a1640';
+
         } else if (xm) {
           document.documentElement.classList.add('xm');
-          if (tc) tc.content = '#1f5a3a';
+
         }
       } catch (e) {}
     })();
@@ -35,64 +35,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
-      --color-bg: #f6ecdc;
-      --color-fg: #3a2618;
-      --color-border: #ead8bd;
-      --color-text-secondary: #8a6a52;
-      --color-card: #fffaf1;
-      --color-muted: #8a6a52;
-      --color-maple: #b5452a;
-      --color-burnt-orange: #c96a28;
-      --color-mustard: #d8a23a;
-      --color-olive: #6b7a3a;
-      --color-accent: #b5452a;
-      --color-accent-light: #fff5e6;
-      --color-badge-new: #d8a23a;
-      --color-badge-out: #b5452a;
-      --color-red: #d32f2f;
-      --spacing: 16px;
-      --radius: 14px;
-      --color-bar: rgba(255, 248, 236, 0.92);
-      --grain-1: rgba(255, 248, 236, 0.4);
-      --grain-2: rgba(232, 218, 189, 0.3);
+      --color-bg:#fff; --color-fg:#20211f; --color-border:#e6e8e5;
+      --color-text-secondary:#696b68; --color-card:#fff; --color-muted:#737670;
+      --color-maple:#46770b; --color-burnt-orange:#558d10; --color-mustard:#c4ef67;
+      --color-olive:#456b13; --color-accent:#538810; --color-accent-light:#f3f9e9;
+      --color-badge-new:#c4ef67; --color-badge-out:#46770b; --color-red:#dc354d;
+      --spacing:16px; --radius:14px; --color-bar:#fff;
       --font-serif: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
       --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --color-bg: #1c1410;
-        --color-fg: #f1e3cf;
-        --color-border: #3d2c20;
-        --color-text-secondary: #c2a68a;
-        --color-card: #2a1f18;
-        --color-muted: #c2a68a;
-        --color-maple: #d0603f;
-        --color-burnt-orange: #e0953a;
-        --color-mustard: #e0953a;
-        --color-olive: #a8b368;
-        --color-accent-light: #3d2c20;
-        --color-bar: rgba(28, 20, 16, 0.92);
-        --grain-1: rgba(120, 60, 30, 0.10);
-        --grain-2: rgba(90, 40, 20, 0.12);
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --color-bg: #1c1410;
-      --color-fg: #f1e3cf;
-      --color-border: #3d2c20;
-      --color-text-secondary: #c2a68a;
-      --color-card: #2a1f18;
-      --color-muted: #c2a68a;
-      --color-maple: #d0603f;
-      --color-burnt-orange: #e0953a;
-      --color-mustard: #e0953a;
-      --color-olive: #a8b368;
-      --color-accent-light: #3d2c20;
-      --color-bar: rgba(28, 20, 16, 0.92);
-      --grain-1: rgba(120, 60, 30, 0.10);
-      --grain-2: rgba(90, 40, 20, 0.12);
     }
 
     * {
@@ -104,367 +54,9 @@
       padding: 0;
       font-family: var(--font-sans);
       background: var(--color-bg);
-      background-image:
-        radial-gradient(circle at 20% 50%, var(--grain-1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, var(--grain-2) 0%, transparent 50%),
-        linear-gradient(135deg, rgba(212, 165, 116, 0.05) 0%, transparent 100%);
       color: var(--color-fg);
       line-height: 1.5;
       font-size: 16px;
-    }
-
-    html, body {
-      height: 100%;
-    }
-
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: linear-gradient(135deg, #6e2a1c 0%, #b5452a 50%, #d98a2b 100%);
-      border-bottom: 1px solid rgba(181, 69, 42, 0.3);
-      padding: var(--spacing);
-      padding-bottom: calc(var(--spacing) * 1.2);
-      border-radius: 0 0 20px 20px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .header-title, .header-subtitle, .header-tagline { position: relative; z-index: 1; }
-
-    .header-title-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
-    .brand-logo {
-      flex-shrink: 0;
-      animation: bobbing 3s ease-in-out infinite;
-    }
-
-    @keyframes bobbing {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .brand-logo {
-        animation: none;
-      }
-    }
-
-    .header-title {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 700;
-      font-family: var(--font-serif);
-      color: white;
-      letter-spacing: -0.5px;
-    }
-
-    .header-subtitle {
-      margin: 8px 0 0 0;
-      font-size: 13px;
-      font-family: var(--font-sans);
-      color: rgba(255, 255, 255, 0.9);
-      font-weight: 400;
-    }
-
-    .header-tagline {
-      margin: 2px 0 0 0;
-      font-size: 11px;
-      font-style: italic;
-      font-family: var(--font-sans);
-      color: rgba(255, 255, 255, 0.7);
-      font-weight: 300;
-    }
-
-    /* Falling leaves animation */
-    @keyframes fall {
-      0%   { transform: translate(0, -30px) rotate(0deg); opacity: 0; }
-      10%  { opacity: .85; }
-      30%  { transform: translate(var(--sway-amount, 12px), 30px) rotate(110deg); }
-      55%  { transform: translate(0, 85px) rotate(200deg); }
-      80%  { transform: translate(var(--sway-amount, 12px), 140px) rotate(290deg); opacity: .7; }
-      100% { transform: translate(var(--drift, 0), 190px) rotate(360deg); opacity: 0; }
-    }
-
-    .header-leaf {
-      position: absolute;
-      top: 0;
-      z-index: 0;
-      font-size: 18px;
-      pointer-events: none;
-      opacity: 0.7;
-    }
-
-    .header-leaf:nth-of-type(1) {
-      left: 10%;
-      animation: fall 10s ease-in-out infinite;
-      --drift: 20px;
-      --sway-amount: 15px;
-      animation-delay: 0s;
-    }
-
-    .header-leaf:nth-of-type(2) {
-      left: 25%;
-      animation: fall 12s ease-in-out infinite;
-      --drift: -15px;
-      --sway-amount: -12px;
-      animation-delay: 2s;
-    }
-
-    .header-leaf:nth-of-type(3) {
-      left: 45%;
-      animation: fall 11s ease-in-out infinite;
-      --drift: 25px;
-      --sway-amount: 10px;
-      animation-delay: 4s;
-    }
-
-    .header-leaf:nth-of-type(4) {
-      left: 65%;
-      animation: fall 13s ease-in-out infinite;
-      --drift: -20px;
-      --sway-amount: -15px;
-      animation-delay: 1s;
-    }
-
-    .header-leaf:nth-of-type(5) {
-      left: 80%;
-      animation: fall 10.5s ease-in-out infinite;
-      --drift: 18px;
-      --sway-amount: 8px;
-      animation-delay: 3s;
-    }
-
-    .header-leaf:nth-of-type(6) {
-      left: 15%;
-      animation: fall 11.5s ease-in-out infinite;
-      --drift: -22px;
-      --sway-amount: -10px;
-      animation-delay: 5s;
-    }
-
-    .header-leaf:nth-of-type(7) {
-      left: 55%;
-      animation: fall 12s ease-in-out infinite;
-      --drift: 20px;
-      --sway-amount: 12px;
-      animation-delay: 2.5s;
-    }
-
-    .header-leaf:nth-of-type(8) {
-      left: 35%;
-      animation: fall 10.5s ease-in-out infinite;
-      --drift: -18px;
-      --sway-amount: -8px;
-      animation-delay: 4.5s;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .header-leaf {
-        display: none;
-      }
-    }
-
-    .controls {
-      position: sticky;
-      top: 0;
-      z-index: 99;
-      background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border);
-      padding: var(--spacing);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .category-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .category-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .category-chip {
-      padding: 7px 14px;
-      border: 1.5px solid var(--color-border);
-      border-radius: 20px;
-      background: var(--color-card);
-      color: var(--color-fg);
-      cursor: pointer;
-      font-size: 12px;
-      font-family: var(--font-sans);
-      white-space: nowrap;
-      transition: all 0.2s;
-      font-weight: 500;
-    }
-
-    .category-chip.active {
-      background: linear-gradient(135deg, var(--color-maple) 0%, var(--color-burnt-orange) 100%);
-      color: white;
-      border-color: var(--color-maple);
-      box-shadow: 0 2px 8px rgba(181, 69, 42, 0.25);
-    }
-
-    .category-header {
-      margin: 18px 0 8px;
-      padding: 6px 2px 8px 2px;
-      font-size: 17px;
-      font-weight: 700;
-      font-family: var(--font-serif);
-      color: var(--color-fg);
-      border-bottom: 2px dashed;
-      border-image: linear-gradient(90deg, var(--color-maple) 0%, var(--color-mustard) 50%, transparent 100%) 1;
-      letter-spacing: -0.3px;
-    }
-
-    .category-header::before {
-      content: '🍂 ';
-      margin-right: 4px;
-      opacity: 0.8;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 12px 12px 12px 38px;
-      border: 1.5px solid var(--color-border);
-      border-radius: 16px;
-      font-size: 16px;
-      font-family: var(--font-sans);
-      background: var(--color-card);
-      color: var(--color-fg);
-      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238a6a52"><path d="M15.5 14h-.79l-.28-.27a6.47 6.47 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5-3.12 0-5.63 2.51-5.63 5.63s2.51 5.63 5.63 5.63c2.07 0 3.87-1.13 4.85-2.8l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-5.87 0C7.6 14 5.98 12.37 5.98 10.5S7.6 7 9.63 7c2.03 0 3.65 1.63 3.65 3.5S11.66 14 9.63 14z"/></svg>');
-      background-repeat: no-repeat;
-      background-position: 10px center;
-      background-size: 20px 20px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-box:focus {
-      outline: none;
-      border-color: var(--color-mustard);
-      box-shadow: 0 0 0 3px rgba(216, 162, 58, 0.1);
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .chip {
-      padding: 7px 14px;
-      border: 1.5px solid var(--color-border);
-      border-radius: 20px;
-      background: var(--color-card);
-      color: var(--color-fg);
-      cursor: pointer;
-      font-size: 13px;
-      font-family: var(--font-sans);
-      white-space: nowrap;
-      transition: all 0.2s;
-      font-weight: 500;
-    }
-
-    .chip.active {
-      background: linear-gradient(135deg, var(--color-maple) 0%, var(--color-burnt-orange) 100%);
-      color: white;
-      border-color: var(--color-maple);
-      box-shadow: 0 2px 8px rgba(181, 69, 42, 0.25);
-    }
-
-    .sort-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .sort-row label {
-      font-size: 13px;
-      color: var(--color-text-secondary);
-      white-space: nowrap;
-    }
-
-    .sort-select {
-      flex: 1;
-      padding: 8px 12px;
-      border: 1.5px solid var(--color-border);
-      border-radius: 16px;
-      font-size: 13px;
-      font-family: var(--font-sans);
-      background: var(--color-card);
-      color: var(--color-fg);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .sort-select:focus {
-      outline: none;
-      border-color: var(--color-mustard);
-      box-shadow: 0 0 0 3px rgba(216, 162, 58, 0.1);
-    }
-
-    .content {
-      flex: 1;
-      overflow-y: auto;
-      padding: var(--spacing);
-      padding-bottom: calc(90px + var(--spacing));
-    }
-
-    .result-count {
-      font-size: 12px;
-      font-family: var(--font-sans);
-      color: var(--color-text-secondary);
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-
-    .card {
-      border: 1px solid var(--color-border);
-      border-left: 4px solid var(--color-maple);
-      border-radius: 16px;
-      padding: var(--spacing);
-      margin-bottom: 12px;
-      background: var(--color-card);
-      transition: all 0.2s;
-      box-shadow: 0 2px 10px rgba(120, 70, 30, 0.08);
-    }
-
-    .card:nth-of-type(even) {
-      border-left-color: var(--color-burnt-orange);
-    }
-
-    .card.in-cart {
-      background: var(--color-card);
-      border: 2px solid var(--color-mustard);
-      border-left: 4px solid var(--color-mustard);
-      box-shadow: 0 0 12px rgba(216, 162, 58, 0.2);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
     }
 
     .card-name {
@@ -847,10 +439,7 @@
       letter-spacing: -0.3px;
     }
 
-    .cart-header h2::before {
-      content: '🧺 ';
-      margin-right: 6px;
-    }
+    .cart-header h2 img { vertical-align: middle; margin-right: 6px; }
 
     .cart-close {
       background: none;
@@ -1202,18 +791,6 @@
       }
     }
 
-    .decorative-footer {
-      text-align: center;
-      padding: 16px 0;
-      margin-top: 8px;
-      font-size: 14px;
-      color: var(--color-muted);
-      opacity: 0.6;
-    }
-
-    /* ---- 컴팩트 카드 (썸네일 + 가로 배치) ---- */
-    .card { padding: 10px 12px !important; margin-bottom: 8px !important; }
-    .c-row { display: flex; gap: 12px; align-items: flex-start; }
     .thumb-wrap { flex: 0 0 76px; width: 76px; height: 76px; border-radius: 12px; background: #fff; border: 1px solid var(--color-border); overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .thumb-wrap .thumb { width: 100%; height: 100%; object-fit: contain; display: block; }
     .thumb-wrap.noimg::after { content: "🍂"; font-size: 26px; opacity: .55; }
@@ -1222,43 +799,9 @@
     .c-body .card-meta { font-size: 11.5px; margin: 0; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .c-body .card-meta .badge { font-size: 10px; padding: 1px 6px; margin-right: 4px; vertical-align: 1px; }
     .c-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
-    .c-bottom .card-price { font-size: 16.5px; margin: 0; }
-    .c-head { display: flex; align-items: flex-start; gap: 8px; }
-    .c-head .card-name { flex: 1 1 auto; min-width: 0; }
-    .c-head .search-links { flex: none; align-self: flex-start; margin: 0 0 0 auto; gap: 6px; flex-wrap: nowrap; }
-    .c-bottom .card-qty { flex: none; margin: 0; gap: 4px; }
     .c-bottom .qty-btn { width: 32px !important; height: 32px !important; min-width: 32px; min-height: 32px; font-size: 16px; padding: 0; }
     .c-bottom .qty-display { min-width: 18px; font-size: 15px; white-space: nowrap; text-align: center; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .thumb-wrap { background: #f3e9da; } }
-
-    /* Two-column layout for larger screens */
     @media (min-width: 600px) {
-      .container {
-        max-width: 1100px;
-      }
-
-      #productList {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-
-      .category-header {
-        grid-column: 1 / -1;
-      }
-
-      .load-more-btn {
-        grid-column: 1 / -1;
-      }
-
-      .decorative-footer {
-        grid-column: 1 / -1;
-      }
-
-      .card {
-        margin-bottom: 0;
-      }
-
       .cart-sheet-inner {
         position: fixed;
         top: 0;
@@ -1279,41 +822,10 @@
 
     /* ---- 가독성 (Pretendard) ---- */
     body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
-    .header-title { font-weight: 800; letter-spacing: -0.02em; }
-    .header-tagline { font-style: normal; animation: tagFade 0.4s ease-out both; }
-    @keyframes tagFade { from { opacity: 0; } to { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { .header-tagline { animation: none; } }
-    .card-name, .c-body .card-name { font-weight: 600; letter-spacing: -0.02em; }
-    .card-price, .c-bottom .card-price { font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    .c-body .card-meta { font-size: 12px; }
-    .category-header { font-weight: 700; letter-spacing: -0.02em; }
     input, select, textarea, button { font-family: inherit; }
-
-    /* ---- 버전 표시 (왼쪽 아래 모퉁이) ---- */
-    .app-version { position: fixed; left: 10px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 40; font-size: 10.5px; font-weight: 500; color: var(--color-text-secondary); background: var(--color-bar, rgba(255,248,236,.9)); border: 1px solid var(--color-border); padding: 2px 8px; border-radius: 999px; opacity: .85; pointer-events: none; font-variant-numeric: tabular-nums; }
 
     input[type="search"]::-webkit-search-decoration, input[type="search"]::-webkit-search-results-decoration { -webkit-appearance: none; }
     input[type="search"] { -webkit-appearance: none; appearance: none; }
-
-    /* ---- 잠금 화면 ---- */
-    .lock-screen { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px;
-      background: radial-gradient(circle at 30% 20%, #e9a05b 0%, #b5452a 45%, #5e2318 100%); }
-    .lock-screen[hidden] { display: none; }
-    .lock-card { width: 100%; max-width: 340px; background: var(--color-card); border-radius: 22px; padding: 28px 22px 20px; text-align: center;
-      box-shadow: 0 18px 50px rgba(60,20,10,.35); display: flex; flex-direction: column; gap: 10px; }
-    .lock-logo { margin: 0 auto; animation: bob 3s ease-in-out infinite; }
-    .lock-title { margin: 0; font-size: 26px; font-weight: 800; color: var(--color-fg); letter-spacing: -0.02em; }
-    .lock-sub { margin: 0 0 6px; font-size: 13.5px; color: var(--color-text-secondary); }
-    .lock-input { width: 100%; font-size: 17px; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--color-border); background: var(--color-bg); color: var(--color-fg); text-align: center; }
-    .lock-input:focus { outline: none; border-color: var(--color-mustard); box-shadow: 0 0 0 3px rgba(216,162,58,.25); }
-    .lock-remember { font-size: 13px; color: var(--color-text-secondary); display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .lock-btn { margin-top: 4px; padding: 13px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; color: #fff; cursor: pointer;
-      background: linear-gradient(135deg, var(--color-maple), var(--color-burnt-orange)); }
-    .lock-btn:disabled { opacity: .7; }
-    .lock-msg { min-height: 18px; margin: 2px 0 0; font-size: 13px; color: #c62828; }
-    .lock-now { position: absolute; top: 14px; right: 14px; z-index: 2; background: rgba(255,255,255,.18); border: none; border-radius: 999px; width: 40px; height: 40px; font-size: 18px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: #fff; }
-    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-    @media (prefers-reduced-motion: reduce) { .lock-logo { animation: none; } }
 
     /* ================= v2.1 ================= */
     .content { overflow-anchor: none; }
@@ -1446,9 +958,6 @@
     .hist-btns .hb-del { color: var(--color-red); }
     .hist-btns .hb-delsel { border: none; color: #fff; background: var(--color-red); }
     .hist-btns .hb-delsel:disabled { opacity: .4; cursor: default; }
-    .lock-now.hist-now { right: 62px; width: auto; height: 40px; padding: 0 12px 0 10px; gap: 4px; font-size: 14px; font-weight: 600; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
-    .lock-now.hist-now .hn-ico { font-size: 22px; line-height: 1; }
-    .lock-now:active { background: rgba(255,255,255,.32); }
     /* 장바구니 머리줄: 주문내역 알약 버튼 + 닫기 */
     .cart-head-right { display: flex; align-items: center; gap: 10px; }
     .cart-hist-btn { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--color-maple); background: var(--color-card); color: var(--color-maple); font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
@@ -1525,39 +1034,6 @@
       #shipFx .fx-done .ring, #shipFx .fx-done .tick { animation-delay: .3s; }
     }
     /* ===== 할로윈 테마 (10/20~11/1 자동, ?theme=halloween 으로 미리보기) ===== */
-    :root.hw {
-      --color-bg: #f4eef7; --color-fg: #2a1b35; --color-border: #e2d5ea; --color-text-secondary: #6d5a7a;
-      --color-card: #fffaf6; --color-muted: #6d5a7a; --color-maple: #d9560b; --color-burnt-orange: #ef7d1a;
-      --color-mustard: #f2a33a; --color-olive: #6a4c93; --color-accent: #d9560b; --color-accent-light: #fff1e4;
-      --color-badge-new: #f2a33a; --color-badge-out: #6a4c93; --color-bar: rgba(250, 245, 252, 0.94);
-      --grain-1: rgba(160, 120, 200, 0.10); --grain-2: rgba(255, 140, 40, 0.08);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root.hw:not([data-theme="light"]) {
-        --color-bg: #140e1c; --color-fg: #f3e8ff; --color-border: #33254a; --color-text-secondary: #b9a6cc;
-        --color-card: #1f1630; --color-muted: #b9a6cc; --color-maple: #ff7a1a; --color-burnt-orange: #ff9a3c;
-        --color-mustard: #ffb347; --color-olive: #b48ae0; --color-accent: #ff7a1a; --color-accent-light: #2b1f3d;
-        --color-bar: rgba(20, 14, 28, 0.94); --grain-1: rgba(120, 70, 180, 0.12); --grain-2: rgba(255, 120, 30, 0.06);
-      }
-    }
-    :root.hw[data-theme="dark"] {
-      --color-bg: #140e1c; --color-fg: #f3e8ff; --color-border: #33254a; --color-text-secondary: #b9a6cc;
-      --color-card: #1f1630; --color-muted: #b9a6cc; --color-maple: #ff7a1a; --color-burnt-orange: #ff9a3c;
-      --color-mustard: #ffb347; --color-olive: #b48ae0; --color-accent: #ff7a1a; --color-accent-light: #2b1f3d;
-      --color-bar: rgba(20, 14, 28, 0.94);
-    }
-    .hw .header { background: radial-gradient(circle at 93% 88%, rgba(255, 236, 170, .9) 0 15px, rgba(255, 210, 120, .22) 16px 30px, transparent 31px),
-      linear-gradient(135deg, #160b26 0%, #3b1d5c 55%, #7a2e7a 100%); border-bottom-color: rgba(120, 60, 160, .4); }
-    .hw .header-subtitle { color: rgba(255, 240, 225, .92); }
-    .hw .header-tagline { color: #ffb76b; font-style: normal; font-weight: 500; }
-    .hw .header-title { text-shadow: 0 2px 0 rgba(0,0,0,.35), 0 0 14px rgba(255, 140, 40, .45); }
-    .hw .header-leaf { filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
-    .header-title-row { position: relative; }
-    .hw-hat { position: absolute; left: 7px; top: -17px; width: 40px; height: 30px; pointer-events: none; z-index: 2; transform: rotate(-12deg); animation: bobbing 3s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .hw-hat { animation: none; } }
-    .hw .chip.active { background: linear-gradient(135deg, #d9560b, #6a4c93); border-color: transparent; }
-    .hw .category-header::before { content: '🎃 '; }
-    .hw .thumb-wrap.noimg::after, .hw .cart-item-thumb .thumb-wrap.noimg::after { content: "👻"; }
     html.hw #shipFx { background: linear-gradient(180deg, #1c1030 0%, #3b1d5c 42%, #6a3a7c 58%, #2c1f30 58.2%, #1d1520 100%); }
     html.hw #shipFx .fx-sun { background: radial-gradient(circle, #fff9e0 0 45%, #ffe3a0 46% 60%, rgba(255,220,140,0) 63%); }
     html.hw #shipFx .fx-hills { filter: brightness(.38) saturate(.7) hue-rotate(-30deg); }
@@ -1581,55 +1057,6 @@
 
 
     /* ===== 크리스마스 테마 (11/25~12/31 자동, ?theme=christmas 로 미리보기) ===== */
-    :root.xm {
-      --color-bg: #f5f1ea; --color-fg: #23281f; --color-border: #e3dccf; --color-text-secondary: #5f6a5a;
-      --color-card: #fffdf8; --color-muted: #5f6a5a; --color-maple: #c0262d; --color-burnt-orange: #d4473a;
-      --color-mustard: #d4a62a; --color-olive: #1f6b45; --color-accent: #c0262d; --color-accent-light: #fdf0ee;
-      --color-badge-new: #d4a62a; --color-badge-out: #1f6b45; --color-bar: rgba(253, 251, 246, 0.94);
-      --grain-1: rgba(31, 107, 69, 0.07); --grain-2: rgba(192, 38, 45, 0.06);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root.xm:not([data-theme="light"]) {
-        --color-bg: #0f1a14; --color-fg: #f3f0e6; --color-border: #24382c; --color-text-secondary: #a9bba9;
-        --color-card: #17261d; --color-muted: #a9bba9; --color-maple: #ef4b4f; --color-burnt-orange: #f06a5a;
-        --color-mustard: #f0c75a; --color-olive: #5fbf86; --color-accent: #ef4b4f; --color-accent-light: #233a2c;
-        --color-bar: rgba(15, 26, 20, 0.94); --grain-1: rgba(60, 160, 100, 0.08); --grain-2: rgba(230, 70, 70, 0.06);
-      }
-    }
-    :root.xm[data-theme="dark"] {
-      --color-bg: #0f1a14; --color-fg: #f3f0e6; --color-border: #24382c; --color-text-secondary: #a9bba9;
-      --color-card: #17261d; --color-muted: #a9bba9; --color-maple: #ef4b4f; --color-burnt-orange: #f06a5a;
-      --color-mustard: #f0c75a; --color-olive: #5fbf86; --color-accent: #ef4b4f; --color-accent-light: #233a2c;
-      --color-bar: rgba(15, 26, 20, 0.94);
-    }
-    .xm .header {
-      background:
-        radial-gradient(circle at 12% 30%, rgba(255,255,255,.85) 0 1.6px, transparent 2.4px),
-        radial-gradient(circle at 34% 72%, rgba(255,255,255,.7) 0 1.3px, transparent 2px),
-        radial-gradient(circle at 58% 22%, rgba(255,255,255,.8) 0 1.8px, transparent 2.6px),
-        radial-gradient(circle at 76% 64%, rgba(255,255,255,.65) 0 1.2px, transparent 2px),
-        radial-gradient(circle at 90% 34%, rgba(255,255,255,.8) 0 1.5px, transparent 2.3px),
-        linear-gradient(135deg, #0f3d26 0%, #1f6b45 48%, #a81f2a 100%);
-      border-bottom: 4px solid transparent;
-      border-image: repeating-linear-gradient(90deg, #ffffff 0 10px, #c0262d 10px 20px) 4;
-    }
-    .xm .header-subtitle { color: rgba(255, 250, 240, .93); }
-    .xm .header-tagline { color: #ffe08a; font-style: normal; font-weight: 500; }
-    .xm .header-title { text-shadow: 0 2px 0 rgba(0,0,0,.3), 0 0 14px rgba(255, 220, 120, .45); }
-    .xm .header-leaf { filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
-    .xm-hat { position: absolute; left: 6px; top: -11px; width: 42px; height: 31px; pointer-events: none; z-index: 2; transform: rotate(-14deg); animation: bobbing 3s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .xm-hat { animation: none; } }
-    .xm .chip.active { background: linear-gradient(135deg, #c0262d, #1f6b45); border-color: transparent; }
-    .xm .category-header::before { content: '🎄 '; }
-    .xm .thumb-wrap.noimg::after, .xm .cart-item-thumb .thumb-wrap.noimg::after { content: "🎁"; }
-    /* 은은하게 내리는 눈 */
-    .xm-snow { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
-    .xm-snow i { position: absolute; top: -12px; width: var(--d, 6px); height: var(--d, 6px); border-radius: 50%;
-      background: #fff; opacity: var(--o, .8); box-shadow: 0 0 3px rgba(180, 200, 220, .7);
-      animation: xmFall var(--t, 12s) linear var(--dl, 0s) infinite; }
-    :root.xm:not([data-theme="dark"]) .xm-snow i { background: #ffffff; box-shadow: 0 0 2px rgba(120, 150, 170, .9); }
-    @keyframes xmFall { 0% { transform: translate3d(0, -12px, 0); } 50% { transform: translate3d(var(--sw, 20px), 50vh, 0); } 100% { transform: translate3d(0, 105vh, 0); } }
-    @media (prefers-reduced-motion: reduce) { .xm-snow { display: none; } }
     html.xm #shipFx { background: linear-gradient(180deg, #0b1c33 0%, #1c3a5e 45%, #3a5f84 58%, #e9f0f5 58.2%, #cfdbe4 100%); }
     html.xm #shipFx .fx-sun { background: radial-gradient(circle, #fffbea 0 45%, #fff0b8 46% 60%, rgba(255,240,180,0) 63%); }
     html.xm #shipFx .fx-hills { filter: brightness(1.9) saturate(.15) hue-rotate(160deg); }
@@ -1672,68 +1099,119 @@
     .zoom-cmp b { color: var(--color-maple); }
     .zoom-cmp a { color: inherit; }
   </style>
+  <link rel="stylesheet" href="assets/store.css">
 </head>
 <body>
-  <div id="lockScreen" class="lock-screen" hidden>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.6 4.9a5.6 5.6 0 0 0-8 0l-.6.7-.6-.7a5.6 5.6 0 0 0-8 8L12 21l8.6-8.1a5.6 5.6 0 0 0 0-8Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="receipt" viewBox="0 0 24 24"><path d="M8 4H5a1 1 0 0 0-1 1v16h16V5a1 1 0 0 0-1-1h-3M8 11h8m-8 5h6"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="padlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+  </svg>
+  <dialog id="lockScreen" aria-labelledby="lockTitle">
     <form id="lockForm" class="lock-card" autocomplete="off">
-      <img src="mascot.svg" alt="" class="lock-logo" width="96" height="96">
-      <h1 class="lock-title">황금마차</h1>
-      <p class="lock-sub">가족 전용이에요. 비밀번호를 입력해 주세요.</p>
-      <input id="lockPw" class="lock-input" type="password" inputmode="text" enterkeyhint="go" placeholder="비밀번호" autocomplete="current-password" aria-label="비밀번호">
+      <button type="button" class="dismiss" aria-label="닫기" onclick="dismissLogin()">×</button>
+      <img src="assets/rocket.webp" class="character" alt="" width="88" height="88">
+      <h2 id="lockTitle">가족 로그인</h2>
+      <p>상품과 가격을 보려면 가족 비밀번호를 입력해 주세요.</p>
+      <input id="lockPw" class="lock-input" type="password" enterkeyhint="go" placeholder="비밀번호" autocomplete="current-password" required autofocus aria-label="비밀번호">
       <label class="lock-remember"><input type="checkbox" id="lockRemember" checked> 이 기기에서 기억하기</label>
       <button id="lockBtn" class="lock-btn" type="submit">들어가기</button>
-      <p id="lockMsg" class="lock-msg" role="alert"></p>
+      <p id="lockMsg" role="alert"></p>
     </form>
-  </div>
-  <div class="container">
-    <div class="header">
-      <div class="header-title-row">
-        <img src="mascot.svg" class="brand-logo" alt="황금마차" width="52" height="52">
-        <h1 class="header-title">황금마차</h1>
-        <button type="button" class="lock-now hist-now" id="histBtn" onclick="openHistory()" aria-label="주문 내역" title="주문 내역"><span class="hn-ico" aria-hidden="true">📋</span><span>주문내역</span></button>
-        <button type="button" class="lock-now" onclick="lockNow()" aria-label="잠그기" title="잠그기">🔒</button>
-      </div>
-      <p class="header-subtitle">가족 전용 · 재판매 금지 · 가격 기준일 <span id="updated-date">-</span></p>
-      <p class="header-tagline" id="headerTagline">깊어가는 가을, 필요한 것만 소담하게 담아요</p>
-      <span class="header-leaf" aria-hidden="true">🍁</span>
-      <span class="header-leaf" aria-hidden="true">🍂</span>
-      <span class="header-leaf" aria-hidden="true">🍁</span>
-      <span class="header-leaf" aria-hidden="true">🍂</span>
-      <span class="header-leaf" aria-hidden="true">🍁</span>
-      <span class="header-leaf" aria-hidden="true">🍂</span>
-      <span class="header-leaf" aria-hidden="true">🍁</span>
-      <span class="header-leaf" aria-hidden="true">🍂</span>
-    </div>
-
-    <div class="controls">
-      <form id="searchForm" action="#" role="search" onsubmit="return false;" style="margin:0"><input type="search" class="search-box" id="searchInput" placeholder="상품 이름, 업체명 검색" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"></form>
-      <div style="font-size:11px;color:var(--color-text-secondary);margin:-4px 0 4px 0;">초성(ㅊㅋㅍㅇ)·영문(coke) 검색 가능</div>
-      <div class="filter-row">
-        <button class="chip active" data-filter="all">전체</button>
-        <button class="chip" data-filter="out">영외</button>
-        <button class="chip" data-filter="new">2026 신규</button>
-        <button class="chip" data-filter="cart">장바구니 담은 것</button>
-      </div>
-      <div class="sort-row" id="catRow">
-        <label>분류:</label>
-        <button type="button" class="cat-btn" id="catBtn" onclick="openCatSheet()" aria-haspopup="dialog">
-          <span class="cat-btn-label" id="catBtnLabel">전체 분류</span>
-          <span class="cat-badge" id="catBtnBadge">0</span>
-          <span class="cat-caret" aria-hidden="true">▼</span>
-        </button>
+  </dialog>
+  <dialog id="mascots" aria-labelledby="chooseTitle">
+    <button type="button" class="dismiss" aria-label="닫기" onclick="this.closest('dialog').close()">×</button>
+    <h2 id="chooseTitle">나의 황금마차</h2><p>이 기기에서 사용할 이모티콘을 선택해 주세요.</p>
+    <div id="choiceGrid"></div>
+  </dialog>
+  <header class="controls">
+    <div class="mast wrap">
+      <button class="mascot-button" data-action="mascot" title="이모티콘 선택" aria-label="이모티콘 선택"><img class="character" src="assets/rocket.webp" alt="" width="64" height="64"></button>
+      <button class="brand" data-action="home">황금마차</button>
+      <form id="searchForm" role="search">
+        <input type="search" id="searchInput" aria-label="상품명, 업체명 검색" placeholder="어떤 상품을 찾으세요?" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false">
+        <button aria-label="검색" type="submit"><svg class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+      </form>
+      <div class="utilities">
+        <button data-action="wish" aria-label="찜한 상품"><svg class="ico"><use href="#heart"/></svg><span>찜한상품</span></button>
+        <button data-action="history" aria-label="주문내역"><svg class="ico"><use href="#receipt"/></svg><span>주문내역</span></button>
+        <button data-action="basket" aria-label="장바구니"><svg class="ico"><use href="#bag"/></svg><span>장바구니</span><b id="bagCount">0</b></button>
       </div>
     </div>
+    <div class="nav-border">
+      <nav class="wrap" aria-label="쇼핑 메뉴">
+        <button data-action="categories" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>카테고리</button>
+        <button data-action="home" aria-current="page">홈</button>
+        <button data-action="all">전체상품</button>
+        <button data-action="new">신상품<i></i></button>
+        <button data-action="out">영외상품</button>
+        <button data-action="special">기획전</button>
+        <button data-action="cart">담은상품</button>
+        <button data-action="login"><svg class="ico"><use href="#padlock"/></svg><span id="loginLabel">가족 로그인</span></button>
+      </nav>
+    </div>
+  </header>
 
-    <div class="content">
+  <main>
+    <div id="home">
+      <section class="hero" aria-label="기획 배너" data-theme="basket">
+        <div class="wrap stage">
+          <div class="campaign" aria-live="polite">
+            <div class="kicker" id="kicker">GOLDEN CARRIAGE</div>
+            <h1 id="headline">우리 가족 군마트<br>황금마차</h1>
+            <p id="subtitle">간식부터 화장품까지, 군마트 상품을 한눈에</p>
+            <button class="cta" id="heroLink" data-action="all">전체상품 보기<svg class="ico"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="photo" aria-hidden="true"></div>
+          <button class="prev" aria-label="이전 배너"><svg class="ico"><use href="#arrow"/></svg></button>
+          <button class="next" aria-label="다음 배너"><svg class="ico"><use href="#arrow"/></svg></button>
+          <div class="dots" aria-label="배너 선택">
+            <button aria-label="첫 번째 배너" aria-pressed="true"></button><button aria-label="두 번째 배너" aria-pressed="false"></button><button aria-label="세 번째 배너" aria-pressed="false"></button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap shortcuts" aria-label="카테고리 바로가기"></section>
+      <section class="wrap specials" id="special" aria-label="황금마차 기획전">
+        <div class="section-head"><h2>황금마차 기획전</h2><button data-action="all">전체상품 보기 <svg class="ico"><use href="#arrow"/></svg></button></div>
+        <div class="features">
+          <button data-action="quick-3" data-theme="beauty">
+            <span class="photo"></span><small>BEAUTY PICK</small><strong>매일 촉촉하게<br>수분 가득 스킨케어</strong><span>화장품 보러가기 <svg class="ico"><use href="#arrow"/></svg></span>
+          </button>
+          <button data-action="quick-0" data-theme="snack">
+            <span class="photo"></span><small>SNACK PICK</small><strong>출출할 때 꺼내 먹는<br>우리 집 간식 모음</strong><span>과자 보러가기 <svg class="ico"><use href="#arrow"/></svg></span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="wrap content" id="catalog" hidden>
       <section class="rec-box" id="recBox" hidden aria-label="이번 달 추천"></section>
-      <div class="result-count" id="resultCount"></div>
+      <div class="section-head">
+        <h2 id="listTitle">전체상품</h2>
+        <button data-action="all" id="resetList">전체상품 보기 <svg class="ico"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="toolbar">
+        <span id="resultCount" role="status"></span>
+        <div id="catRow">
+          <button type="button" class="cat-btn" id="catBtn" onclick="openCatSheet()" aria-haspopup="dialog">
+            <span class="cat-btn-label" id="catBtnLabel">전체 분류</span>
+            <span class="cat-badge" id="catBtnBadge">0</span>
+            <span class="cat-caret" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <select id="sort" aria-label="상품 정렬"><option value="category">분류순</option><option value="price-asc">낮은 가격순</option><option value="price-desc">높은 가격순</option><option value="name">이름순</option></select>
+      </div>
+      <p id="emptyList" hidden></p>
       <div id="productList"></div>
       <button class="load-more-btn" id="loadMoreBtn" style="display:none;">더 보기</button>
-      <div class="decorative-footer" aria-hidden="true">🍂 · 🍁 · 🍂</div>
     </div>
-  </div>
+  </main>
+  <footer><div class="wrap"><b>황금마차</b><span>가족 전용 · 재판매 금지</span><span id="dateLabel" hidden>가격 기준일 <span id="updated-date"></span></span>
+    <span>기획 이미지와 실제 상품은 다를 수 있습니다.</span><span id="appVersion"></span>
+    <button data-action="mascot">이모티콘 변경</button><button data-action="login" id="footerLogin">가족 로그인</button></div></footer>
 
-  <button class="floating-cart-btn" id="floatingCartBtn" onclick="openCart()">
+  <button hidden class="floating-cart-btn" id="floatingCartBtn" onclick="openCart()">
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="9" cy="21" r="1"></circle>
       <circle cx="20" cy="21" r="1"></circle>
@@ -1762,9 +1240,9 @@
   <div class="cart-sheet" id="cartSheet">
     <div class="cart-sheet-inner">
       <div class="cart-header">
-        <h2>장바구니</h2>
+        <h2><img class="character" src="assets/rocket.webp" width="36" height="36" alt="">장바구니</h2>
         <div class="cart-head-right">
-          <button type="button" class="cart-hist-btn" id="cartHistBtn" onclick="openHistory()" aria-label="주문 내역"><span class="hn-ico" aria-hidden="true">📋</span><span>주문내역</span></button>
+          <button type="button" class="cart-hist-btn" id="cartHistBtn" onclick="openHistory()" aria-label="주문 내역"><svg class="ico" aria-hidden="true"><use href="#receipt"/></svg><span>주문내역</span></button>
           <button class="cart-close" onclick="closeCart()" aria-label="닫기">&times;</button>
         </div>
       </div>
@@ -1788,9 +1266,10 @@
 
         <section class="order-info" id="orderInfo">
           <h3 class="order-info-title">주문 정보</h3>
+          <p id="recordNote" hidden>텔레그램 주문 시 날짜, 품명, 수량, 단위, 주문자 이름이 가족 주문 시트에 기록됩니다.</p>
           <div class="form-group">
             <label class="form-label" for="ordererName">주문자 이름</label>
-            <input type="text" class="form-input" id="ordererName" placeholder="이름">
+            <input type="text" class="form-input" id="ordererName" maxlength="60" placeholder="이름을 입력해 주세요" required>
           </div>
           <div class="form-group">
             <label class="form-label" for="orderMemo">메모 (선택)</label>
@@ -1831,6 +1310,7 @@
         <h2>주문 내역</h2>
         <button type="button" class="sheet-close" onclick="closeHistory()" aria-label="닫기">✕</button>
       </div>
+      <div id="sheetStatus" role="status" hidden><span></span><button onclick="flushSheets()">시트만 다시 기록</button></div>
       <div class="sheet-body" id="historyBody"><div class="elastic-in" id="historyInner"></div></div>
     </div>
   </div>
@@ -1849,8 +1329,8 @@
     // ========== CONFIG ==========
     let ORDER_PHONE = '';   // 암호화된 데이터에서 불러옴
     let ORDER_NAME = '';    // 암호화된 데이터에서 불러옴
-    const APP_VERSION = 'v4.1';      // 화면 아래 모퉁이에 표시되는 버전
-    const APP_BUILD = '2026-10-07';
+    const APP_VERSION = 'v5.0';      // 화면 아래 모퉁이에 표시되는 버전
+    const APP_BUILD = '2026-12-26';
 
     // ---- 소주·맥주 박스 주문 규칙 (직접 고쳐 쓰는 표) ----
     // 주류(분류 '주류') 중 가격 3,000원 미만인 소주·맥주에만 적용돼요.
@@ -1866,126 +1346,6 @@
       { kind: '맥주', pattern: /병/, ml: [300, 700], size: 20, label: '병' },
       { kind: '맥주', pattern: null, ml: [300, 520], size: 24, label: '캔' },
     ];
-
-    // ---- 머리글 한 줄 문구 (열 때마다 무작위, 직전과 같은 문구는 피해요) ----
-    const TAGLINES = [
-      "깊어가는 가을, 필요한 것만 소담하게 담아요",
-      "단풍처럼 고운 하루, 장바구니도 넉넉하게",
-      "바람이 선선한 날, 꼭 필요한 것부터 챙겨요",
-      "가을볕 아래 천천히, 오늘의 장보기",
-      "낙엽 밟는 소리처럼 가볍게 골라 담아요",
-      "노을빛 저녁 식탁을 위한 장보기",
-      "햇살 좋은 가을날, 마음까지 든든하게",
-      "한 잎 한 잎 모으듯, 알뜰하게 담아요",
-      "따뜻한 차 한 잔 같은 장보기 시간",
-      "풍성한 계절, 우리 집 곳간도 풍성하게",
-      "오늘도 수고한 가족을 위한 작은 선물",
-      "가을 하늘처럼 맑게, 꼭 필요한 만큼만",
-      "소복이 쌓인 낙엽처럼 정성껏 골라요",
-      "선선한 바람 따라 장바구니 산책",
-      "황금빛 들녘처럼 넉넉한 하루 되세요",
-      "단풍 구경 가듯 설레는 장보기",
-      "쌀쌀한 아침엔 따끈한 국물이 생각나요",
-      "가족의 웃음을 담는 황금마차",
-      "천천히 고르고, 알뜰하게 담아요",
-      "가을밤 긴긴밤, 간식도 미리 챙겨요",
-      "바스락 가을 길, 황금마차가 함께해요",
-      "오늘 저녁 메뉴는 정하셨나요?",
-      "계절이 바뀌듯 장바구니도 새롭게",
-      "은은한 가을 향기 담아 장보기",
-      "작은 것 하나에도 마음을 담아요"
-    ];
-    // ========== END CONFIG ==========
-
-    const IS_HW = document.documentElement.classList.contains('hw');
-    const HW_TAGLINES = [
-      "Trick or Treat! 간식은 황금마차에서",
-      "호박등 켜진 밤, 장바구니도 두근두근",
-      "유령도 반한 군마트 가격이에요",
-      "박쥐처럼 날쌔게, 필요한 것만 쏙",
-      "사탕 바구니 채우듯 하나씩 담아요",
-      "마녀 모자 쓰고 장보기 출발!",
-      "으스스한 밤엔 따끈한 라면 한 그릇",
-      "잭오랜턴처럼 환하게 웃는 하루 되세요",
-      "할로윈 파티 간식, 미리 챙겨 볼까요?",
-      "달빛 아래 황금마차가 달려가요",
-      "무섭게 싼 가격, 놓치지 마세요",
-      "호박 수프 대신 오늘은 뭐 먹지?",
-      "거미줄 걷어 내고 곳간 채우기",
-      "캔디보다 달콤한 군마트 쇼핑",
-      "부엉이도 깨어 있는 밤의 장보기",
-      "가족 모두 Happy Halloween!",
-      "오싹한 장바구니, 꽉 채워 볼까요",
-      "유령보다 빠른 텔레그램 주문",
-      "가을의 끝, 할로윈의 시작",
-      "까만 고양이도 추천하는 오늘의 간식"
-    ];
-    const IS_XM = document.documentElement.classList.contains('xm');
-    const XM_TAGLINES = [
-      "메리 크리스마스! 선물 같은 장보기 되세요",
-      "산타보다 먼저 도착하는 황금마차",
-      "루돌프 코처럼 빨간 특가를 찾아요",
-      "트리 아래 선물처럼 장바구니 채우기",
-      "하얀 눈 내리는 날엔 따끈한 어묵탕",
-      "징글벨 울리며 주문 출발!",
-      "올해도 수고한 우리 가족에게 작은 선물",
-      "크리스마스 파티 간식, 미리 챙겨 볼까요?",
-      "양말 속에 쏙 들어갈 작은 간식 하나",
-      "눈사람도 반한 군마트 가격이에요",
-      "포근한 겨울, 장바구니도 따뜻하게",
-      "한 해의 끝, 고마운 마음을 담아요",
-      "케이크엔 생크림, 장바구니엔 알뜰함",
-      "썰매처럼 빠른 텔레그램 주문",
-      "호호 불며 마시는 코코아 한 잔 어때요?",
-      "반짝이는 트리처럼 환한 하루 되세요",
-      "산타 할아버지도 알뜰 쇼핑 중",
-      "가족 모두 Merry Christmas!",
-      "겨울밤 간식은 황금마차에서",
-      "새해 준비도 하나씩 차근차근"
-    ];
-    // 크리스마스: 머리글 나뭇잎 → 트리·눈송이·선물, 마스코트에 산타 모자, 은은한 눈
-    if (IS_XM) {
-      try {
-        const deco = ['🎄', '❄️', '🎁', '⭐', '❄️', '🔔', '🎄', '❄️'];
-        document.querySelectorAll('.header-leaf').forEach((el, i) => { el.textContent = deco[i % deco.length]; });
-        const foot = document.querySelector('.decorative-footer'); if (foot) foot.textContent = '🎄 · ⛄ · 🎁';
-        const row = document.querySelector('.header-title-row');
-        if (row) row.insertAdjacentHTML('afterbegin', '<svg class="xm-hat" viewBox="0 0 46 34" aria-hidden="true"><path d="M7 25 Q12 6 30 3 Q40 2 41 14 L36 14 Q34 9 29 10 Q22 13 21 25 Z" fill="#c0262d" stroke="#8a1820" stroke-width="1.2" stroke-linejoin="round"/><rect x="3" y="23" width="25" height="8" rx="4" fill="#fff" stroke="#e1e6ea" stroke-width="1"/><circle cx="39" cy="16" r="5" fill="#fff" stroke="#e1e6ea" stroke-width="1"/></svg>');
-        if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          let flakes = '';
-          for (let i = 0; i < 26; i++) {
-            const d = (3 + Math.random() * 5).toFixed(1);
-            flakes += `<i style="left:${(Math.random() * 100).toFixed(1)}%;--d:${d}px;--o:${(0.45 + Math.random() * 0.45).toFixed(2)};--t:${(9 + Math.random() * 10).toFixed(1)}s;--dl:-${(Math.random() * 18).toFixed(1)}s;--sw:${Math.round(-30 + Math.random() * 60)}px"></i>`;
-          }
-          document.body.insertAdjacentHTML('beforeend', `<div class="xm-snow" aria-hidden="true">${flakes}</div>`);
-        }
-      } catch (_) {}
-    }
-    // 할로윈: 머리글 나뭇잎 → 호박·박쥐·유령, 마스코트에 마녀 모자
-    if (IS_HW) {
-      try {
-        const deco = ['🎃', '🦇', '👻', '🦇', '🕸️', '🎃', '🦇', '🍬'];
-        document.querySelectorAll('.header-leaf').forEach((el, i) => { el.textContent = deco[i % deco.length]; });
-        const foot = document.querySelector('.decorative-footer'); if (foot) foot.textContent = '🎃 · 👻 · 🦇';
-        const row = document.querySelector('.header-title-row');
-        if (row) row.insertAdjacentHTML('afterbegin', '<svg class="hw-hat" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 1 L29 22 L11 22 Z" fill="#2b1840" stroke="#7a4aa0" stroke-width="1.2" stroke-linejoin="round"/><path d="M20 1 q4 3 9 1" fill="none" stroke="#2b1840" stroke-width="3" stroke-linecap="round"/><ellipse cx="20" cy="23" rx="19" ry="5" fill="#2b1840" stroke="#7a4aa0" stroke-width="1.2"/><rect x="12" y="17.5" width="16" height="3.4" rx="1" fill="#ff7a1a"/></svg>');
-      } catch (_) {}
-    }
-
-    // 페이지가 열리자마자 무작위 문구를 보여줘요 (잠금 해제를 기다리지 않아요)
-    (function setRandomTagline() {
-      try {
-        const el = document.getElementById('headerTagline');
-        const TAGLINES_NOW = IS_HW ? HW_TAGLINES : (IS_XM ? XM_TAGLINES : TAGLINES);
-        if (!el || !TAGLINES_NOW.length) return;
-        let last = -1;
-        try { const v = parseInt(localStorage.getItem('hm_tag'), 10); if (Number.isInteger(v)) last = v; } catch (_) {}
-        let i = Math.floor(Math.random() * TAGLINES_NOW.length);
-        if (TAGLINES_NOW.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (TAGLINES_NOW.length - 1))) % TAGLINES_NOW.length;
-        el.textContent = TAGLINES_NOW[i];
-        try { localStorage.setItem('hm_tag', String(i)); } catch (_) {}
-      } catch (_) {}
-    })();
 
     let allProducts = [];
     let allCategories = [];
@@ -2060,8 +1420,7 @@
         allCategories = (data.cats || []).filter(c => allProducts.some(i => i.c === c));
         document.getElementById('updated-date').textContent = data.updated || '-';
       } catch (e) {
-        console.error('Failed to load products:', e);
-        return;
+        throw new Error('catalog');
       }
 
       // Build search cache
@@ -2098,29 +1457,11 @@
       document.getElementById('ordererName').value = ordererName;
       document.getElementById('orderMemo').value = orderMemo;
 
-      // Setup event listeners
-      document.getElementById('searchInput').addEventListener('input', onSearch);
-      // 키보드의 '이동/검색/엔터'를 누르면 바로 검색하고 키보드를 내림
-      const hideKeyboard = () => {
-        const el = document.getElementById('searchInput');
-        clearTimeout(searchTimeout);
-        searchQuery = el.value.trim();
-        displayedCount = 0;
-        applyFiltersAndSort({ keepTop: true });
-        el.blur();
-      };
-      document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); hideKeyboard(); });
-      document.getElementById('searchInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); hideKeyboard(); }
-      });
       // 목록을 스크롤하면 키보드 내림
       window.addEventListener('touchmove', () => {
         const el = document.getElementById('searchInput');
         if (document.activeElement === el) el.blur();
       }, { passive: true });
-      document.querySelectorAll('.chip').forEach(chip => {
-        chip.addEventListener('click', onFilterClick);
-      });
       document.getElementById('catList').addEventListener('change', onCatChange);
       // 키보드가 열려도 입력칸이 보이도록 (장바구니 시트 안에서)
       document.getElementById('orderInfo').addEventListener('focusin', e => {
@@ -2140,8 +1481,7 @@
       if (!verEl) { verEl = document.createElement('div'); verEl.className = 'app-version'; verEl.id = 'appVersion'; document.body.appendChild(verEl); }
       verEl.textContent = APP_VERSION + ' · ' + APP_BUILD;
 
-      // Initial render
-      applyFiltersAndSort();
+      storeReady();
     }
 
     // 분류 버튼(체크박스 시트) 준비
@@ -2397,26 +1737,10 @@
       });
     }
 
-    function onSearch(e) {
-      clearTimeout(searchTimeout);
-      searchQuery = e.target.value.trim();
-      searchTimeout = setTimeout(() => {
-        displayedCount = 0;
-        applyFiltersAndSort({ keepTop: true });
-      }, 150);
-    }
-
-    function onFilterClick(e) {
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      e.target.classList.add('active');
-      currentFilter = e.target.dataset.filter;
-      document.getElementById('catRow').hidden = currentFilter === 'cart';
-      displayedCount = 0;
-      applyFiltersAndSort({ keepTop: true });
-    }
-
     // 검색어 + 필터 칩 조건
     function passesBase(item) {
+      if (currentFilter === 'wish' && !wishes.has(item.id)) return false;
+      if (quickGroup && !quickGroup.test(item.c + ' ' + item.n)) return false;
       if (searchQuery && !smartSearch(searchQuery, item)) return false;
       if (currentFilter === 'new' && !item.new) return false;
       if (currentFilter === 'out' && !item.out) return false;
@@ -2462,7 +1786,7 @@
         });
       }
 
-      // Render
+      syncListing();
       renderRec();
       renderProducts();
       updateCartBar();
@@ -2540,11 +1864,11 @@
         const shownName = (item.n || '').replace(/^\((영외|동계)\)\s*/, '');
         card.innerHTML = `
           <div class="c-row">
-            <div class="thumb-wrap" data-id="${item.id}" data-c="${escapeHtml(item.c)}" style="cursor:pointer;" onclick="openZoom('${item.id}')"></div>
+            <button class="wish" aria-label="찜하기" aria-pressed="${wishes.has(item.id)}" onclick="toggleWish(this, '${item.id}')"><svg class="ico"><use href="#heart"/></svg></button>
+            <button aria-label="${escapeHtml(shownName)} 상세 보기" class="thumb-wrap" data-id="${item.id}" data-c="${escapeHtml(item.c)}" style="cursor:pointer;" onclick="openZoom('${item.id}')"></button>
             <div class="c-body">
               <div class="c-head">
                 <div class="card-name" style="cursor:pointer;" onclick="openZoom('${item.id}')">${escapeHtml(shownName)}</div>
-                <div class="search-links">${searchIconsHtml(item)}</div>
               </div>
               <div class="card-meta">${badges.join('')}<span>${metaLine}</span></div>
               <div class="c-bottom">
@@ -2566,8 +1890,7 @@
 
       // Result count
       const count = filteredProducts.length;
-      document.getElementById('resultCount').textContent = count > 0 ? `${count}개 상품`
-        : (currentFilter !== 'cart' && !catsAll && selectedCats.size === 0) ? '선택한 분류가 없어요 · 분류에서 골라 주세요' : '검색 결과 없음';
+      updateCount(count);
 
       // Load more button
       const moreBtn = document.getElementById('loadMoreBtn');
@@ -2935,7 +2258,9 @@
 
     function updateCartBar() {
       const lines = cartLines();
-      const kinds = lines.length;   // 배지는 병 수가 아니라 담은 상품 종류 수
+      const kinds = lines.length;
+      document.getElementById('bagCount').textContent = kinds > 99 ? '99+' : kinds;
+      document.getElementById('floatingCartBtn').hidden = !kinds;   // 배지는 병 수가 아니라 담은 상품 종류 수
       const total = lines.reduce((a, l) => a + (l.checked ? l.total : 0), 0);
       const badge = document.getElementById('cartBadge');
       const pill = document.getElementById('cartPill');
@@ -2960,7 +2285,7 @@
     let REC = null;
     async function loadRec() {
       try {
-        const r = await decryptFile('data/rec.bin');
+        const r = await decryptFile('rec.bin');
         if (r && (Array.isArray(r.top) || r.price)) { r.top = r.top || []; r.price = r.price || {}; REC = r; }
       } catch (_) { REC = null; }
       renderRec();
@@ -2997,9 +2322,9 @@
       const box = document.getElementById('recBox');
       if (!box) return;
       const ids = recIds();
-      if (!ids.length || currentFilter !== 'all' || searchQuery || !catsAll) { box.hidden = true; return; }
+      if (!ids.length || quickGroup || currentFilter !== 'all' || searchQuery || !catsAll) { box.hidden = true; return; }
       box.hidden = false;
-      const title = IS_HW ? '🎃 이번 달 추천' : '🍁 이번 달 추천';
+      const title = '이번 달 추천';
       const notes = [];
       if (Object.keys(REC.price).length) notes.push(`가격: ${escapeHtml(REC.price_mall || '쿠팡')} ${escapeHtml(REC.price_date || '')} 조사`);
       if (REC.top.length) notes.push(`인기: ${escapeHtml(REC.basis || '네이버 쇼핑 클릭량')} ${escapeHtml(REC.pop_date || '')}`);
@@ -3197,7 +2522,7 @@
       if (scrollEl) scrollEl.classList.toggle('is-empty', lines.length === 0);
 
       if (lines.length === 0) {
-        container.innerHTML = '<div class="cart-empty"><div class="ce-ico" aria-hidden="true">🧺</div><div class="ce-title">장바구니가 비어 있어요</div><div class="ce-sub">마음에 드는 상품을 담아 보세요</div><button type="button" class="ce-btn" onclick="closeCart()">상품 보러 가기</button></div>';
+        container.innerHTML = '<div class="cart-empty"><div class="ce-ico" aria-hidden="true"><img class="character" src="' + characterUrl() + '" alt="" width="95" height="95"></div><div class="ce-title">장바구니가 비어 있어요</div><div class="ce-sub">마음에 드는 상품을 담아 보세요</div><button type="button" class="ce-btn" onclick="closeCart()">상품 보러 가기</button></div>';
       } else {
         const nChecked = lines.filter(l => l.checked).length;
         selRow.innerHTML = `<label class="cart-selall"><input type="checkbox" id="cartSelAll" onchange="toggleAllCart(this.checked)"><span>전체 선택</span><span class="sa-count">${nChecked}개 선택</span></label>`;
@@ -3346,8 +2671,7 @@
       const qp = qtyParts(lines);
       const totalPrice = lines.reduce((a, l) => a + l.total, 0);
 
-      const now = new Date();
-      const dateStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const dateStr = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,16).replace('T',' ') + ' (한국시간)';
 
       let text = `[황금마차 주문] ${ordererName}\n${dateStr}\n----\n`;
       lines.forEach((l, i) => {
@@ -3505,49 +2829,6 @@
     const FX_LEAF_COLORS = document.documentElement.classList.contains('hw')
       ? ['#ff7a1a', '#ffb347', '#9b6bc9', '#ff9a3c', '#c9b6dc']
       : ['#d9592a', '#e88a2e', '#c8462a', '#e0a83a', '#b5452a'];
-    const FX_CART_SVG = `<svg viewBox="0 0 130 124" aria-hidden="true">
-      <defs><linearGradient id="fxGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#f0a92e"/></linearGradient>
-      <linearGradient id="fxRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8462a"/><stop offset="1" stop-color="#e2672f"/></linearGradient></defs>
-      <g transform="translate(5,4)">
-        <rect x="56" y="10" width="34" height="26" rx="4" fill="#d8a26a" stroke="#8a5a2c" stroke-width="2.5" transform="rotate(-6 73 23)"/>
-        <path d="M58 22 L90 18 M74 11 L75 35" stroke="#c8462a" stroke-width="4" transform="rotate(-6 73 23)"/>
-        <path d="M70 9 q-6 -8 2 -7 q4 1 2 7 q2 -6 6 -7 q8 -1 2 7" fill="none" stroke="#c8462a" stroke-width="2.5" stroke-linecap="round" transform="rotate(-6 73 23)"/>
-        <path d="M36 14c3 6 9 8 14 7-2 5-1 9 3 13-6 1-10 4-12 9l-5-6-5 6c-2-5-6-8-12-9 4-4 5-8 3-13 5 1 11-1 14-7z" fill="#d9592a" transform="translate(4,4) scale(.8)"/>
-        <path d="M18 40 Q60 22 102 40 L102 46 L18 46 Z" fill="url(#fxRoof)"/>
-        <path d="M18 46 q7 9 14 0 q7 9 14 0 q7 9 14 0 q7 9 14 0 q7 9 14 0 q7 9 14 0" fill="#fff4e2" stroke="#c8462a" stroke-width="2.5" stroke-linejoin="round"/>
-        <rect x="20" y="54" width="80" height="42" rx="16" fill="url(#fxGold)" stroke="#b9741c" stroke-width="3"/>
-        <circle cx="50" cy="73" r="5" fill="#3a2618"/><circle cx="78" cy="73" r="5" fill="#3a2618"/>
-        <circle cx="51.6" cy="71.4" r="1.6" fill="#fff"/><circle cx="79.6" cy="71.4" r="1.6" fill="#fff"/>
-        <ellipse cx="40" cy="82" rx="6" ry="3.6" fill="#f08a6a" opacity=".75"/><ellipse cx="88" cy="82" rx="6" ry="3.6" fill="#f08a6a" opacity=".75"/>
-        <path d="M56 79 q8 9 16 0" fill="#7a2a14" stroke="#3a2618" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M20 66 h-8 a4 4 0 0 0 0 8 h8" fill="none" stroke="#b9741c" stroke-width="4" stroke-linecap="round"/>
-        <g class="fx-wheel"><circle cx="38" cy="100" r="12" fill="#6b3d22"/><path d="M38 89 V111 M27 100 H49 M30 92 L46 108 M46 92 L30 108" stroke="#a8673a" stroke-width="2.4"/><circle cx="38" cy="100" r="4.5" fill="#ffd86b"/></g>
-        <g class="fx-wheel"><circle cx="82" cy="100" r="12" fill="#6b3d22"/><path d="M82 89 V111 M71 100 H93 M74 92 L90 108 M90 92 L74 108" stroke="#a8673a" stroke-width="2.4"/><circle cx="82" cy="100" r="4.5" fill="#ffd86b"/></g>
-      </g></svg>`;
-    // 할로윈 마차: 선물상자 → 잭오랜턴, 단풍잎 → 마녀 모자, 차양 → 보라색
-    const FX_CART_SVG_HW = FX_CART_SVG
-      .replace(/<rect x="56" y="10"[^>]*\/>\s*<path d="M58 22[^>]*\/>\s*<path d="M70 9[^>]*\/>/,
-        '<g transform="translate(73 24)"><ellipse rx="18" ry="14.5" fill="#ff7a1a" stroke="#c4500c" stroke-width="2"/>' +
-        '<path d="M-7 -13 q7 -3 14 0 M0 -14.5 v28" fill="none" stroke="#c4500c" stroke-width="1.4"/>' +
-        '<path d="M0 -14 q1 -6 6 -8" stroke="#3f6b2a" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-        '<path d="M-11 -3 l4 -6 l4 6z M3 -3 l4 -6 l4 6z" fill="#3a1d05"/>' +
-        '<path d="M-11 3 q11 11 22 0 l-3 2.5 l-2.5 -2.5 l-3 3.5 l-2.5 -3.5 l-3 3.5 l-2.5 -3.5 l-3 2.5z" fill="#3a1d05"/></g>')
-      .replace(/<path d="M36 14c3 6[^>]*\/>/,
-        '<g transform="translate(22 6) rotate(-14)"><path d="M14 0 Q17 14 23 25 L4 25 Q10 14 14 0Z" fill="#2b1840" stroke="#7a4aa0" stroke-width="1.2"/>' +
-        '<ellipse cx="13.5" cy="26" rx="16" ry="4.2" fill="#2b1840" stroke="#7a4aa0" stroke-width="1"/><rect x="6" y="20" width="15" height="3.2" rx="1" fill="#ff7a1a"/></g>')
-      .replace('stop-color="#c8462a"/><stop offset="1" stop-color="#e2672f"', 'stop-color="#4b2a6b"/><stop offset="1" stop-color="#7a3fa0"')
-      .replace('fill="#fff4e2" stroke="#c8462a"', 'fill="#f3e8ff" stroke="#4b2a6b"');
-    // 크리스마스 마차: 선물상자는 초록 포장, 단풍잎 → 작은 트리, 차양 → 빨강·하양 줄무늬
-    const FX_CART_SVG_XM = FX_CART_SVG
-      .replace('<rect x="56" y="10" width="34" height="26" rx="4" fill="#d8a26a" stroke="#8a5a2c"', '<rect x="56" y="10" width="34" height="26" rx="4" fill="#1f6b45" stroke="#0f3d26"')
-      .replace(/<path d="M58 22 L90 18 M74 11 L75 35" stroke="#c8462a"/, '<path d="M58 22 L90 18 M74 11 L75 35" stroke="#ffd86b"')
-      .replace(/(<path d="M70 9[^>]*?)stroke="#c8462a"/, '$1stroke="#ffd86b"')
-      .replace(/<path d="M36 14c3 6[^>]*\/>/,
-        '<g transform="translate(26 4)"><path d="M12 2 L22 16 L17 16 L24 26 L0 26 L7 16 L2 16 Z" fill="#1f6b45" stroke="#0f3d26" stroke-width="1.2" stroke-linejoin="round"/>' +
-        '<rect x="10" y="26" width="4" height="5" fill="#6b3d22"/><path d="M12 -3 l1.6 3.4 3.7 .4 -2.8 2.5 .8 3.6 -3.3 -1.9 -3.3 1.9 .8 -3.6 -2.8 -2.5 3.7 -.4z" fill="#ffd86b"/>' +
-        '<circle cx="8" cy="20" r="1.8" fill="#c0262d"/><circle cx="16" cy="13" r="1.6" fill="#ffd86b"/><circle cx="17" cy="22" r="1.8" fill="#fff"/></g>')
-      .replace('stop-color="#c8462a"/><stop offset="1" stop-color="#e2672f"', 'stop-color="#a81f2a"/><stop offset="1" stop-color="#d63a3f"')
-      .replace('fill="#fff4e2" stroke="#c8462a"', 'fill="#ffffff" stroke="#a81f2a"');
     const FX_FLAKE = '<path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9M10 1l-2 2M10 1l2 2M10 19l-2-2M10 19l2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
     const FX_BAT = '<path d="M20 9c-2-4-6-6-11-5 2 1 3 4 2 6-3-1-6 0-8 2 4 0 7 1 9 4 2-2 5-3 8-2 3-1 6 0 8 2 2-3 5-4 9-4-2-2-5-3-8-2-1-2 0-5 2-6-5-1-9 1-11 5z" fill="currentColor"/><circle cx="18" cy="9" r=".9" fill="#ffb347"/><circle cx="22" cy="9" r=".9" fill="#ffb347"/>';
     function fxHills(color, peaks) {
@@ -3600,7 +2881,7 @@
         <div class="fx-title">${hw ? '🎃 황금마차 출발!' : xm ? '🎄 황금마차 출발!' : '황금마차 출발!'}<small>${who}주문을 싣고 ${hw ? '달빛 아래 ' : xm ? '눈길을 ' : ''}달려가요</small></div>
         <div class="fx-cart"><div class="fx-tilt"><div class="fx-bob">
           <div class="fx-speed"><i></i><i></i><i></i></div>
-          ${hw ? FX_CART_SVG_HW : xm ? FX_CART_SVG_XM : FX_CART_SVG}
+          <img class="character" src="${characterUrl()}" alt="">
           <span class="fx-puff" style="left:6%"></span><span class="fx-puff" style="left:2%"></span><span class="fx-puff" style="left:10%"></span>
         </div></div></div>
         <div class="fx-done">
@@ -3635,6 +2916,7 @@
     function sendVerb() { return TG ? '주문' : '문자로 주문'; }
     function applySendMode() {
       const alt = document.getElementById('smsAltBtn');
+      byId('recordNote').hidden = !TG;
       if (alt) alt.hidden = !(TG && ORDER_PHONE);
       try { updateCartBar(); renderCartSheet(); } catch (_) {}
     }
@@ -3660,31 +2942,16 @@
       if (lines.length === 0 || sendBusy) return;
 
       const text = buildOrderText(lines);
-      const viaTg = !!TG && !opts.sms;
-      if (viaTg) {
-        const btn = document.getElementById('sendBtn');
-        fxAudioPrime();   // 버튼을 누른 순간 소리를 미리 깨워 둬요
-        sendBusy = true; btn.disabled = true; btn.textContent = '보내는 중…';
-        try {
-          await tgSend(text);
-        } catch (err) {
-          console.error('telegram send failed', err);
-          sendBusy = false; renderCartSheet();
-          if (ORDER_PHONE) showToast('전송에 실패했어요', { action: '문자로 보내기', duration: 6000, onAction: () => sendOrder({ sms: true }) });
-          else showToast('전송에 실패했어요. 잠시 후 다시 시도해 주세요', { duration: 3500 });
-          return;
-        }
-        sendBusy = false;
+      if (!ordererName.trim()) {
+        showToast('주문자 이름을 입력해 주세요.');
+        byId('ordererName').focus();
+        return;
       }
-      const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-      const separator = isIOS ? '&' : '?';
-      const smsUrl = 'sms:' + ORDER_PHONE + separator + 'body=' + encodeURIComponent(text);
-
-      // 1) 문자 앱으로 넘어가기 전에 주문 내역부터 저장
+      const viaTg = !!TG && !opts.sms;
       const rec = {
         id: Date.now(),
         at: new Date().toISOString(),
-        name: ordererName,
+        name: ordererName.trim(),
         memo: orderMemo,
         items: lines.map(l => ({
           id: l.id, n: l.item.n, s: l.item.s, p: l.item.p, qty: l.qty,
@@ -3696,6 +2963,29 @@
         totalPack: qtyParts(lines).pack,
         totalPrice: lines.reduce((a, l) => a + l.total, 0)
       };
+      if (viaTg) {
+        const btn = document.getElementById('sendBtn');
+        fxAudioPrime();   // 버튼을 누른 순간 소리를 미리 깨워 둬요
+        sendBusy = true; btn.disabled = true; btn.textContent = '보내는 중…';
+        try {
+          const cfg = await getCollector();
+          await tgSend(sheetMessage(text, cfg));
+        } catch (err) {
+          // 인증 정보나 주문 내용은 콘솔에 기록하지 않습니다.
+          sendBusy = false; renderCartSheet();
+          if (!collector) showToast('주문 시트 연결 정보를 불러오지 못했어요. 다시 시도해 주세요.');
+          else if (ORDER_PHONE) showToast('전송에 실패했어요', { action: '문자로 보내기', duration: 6000, onAction: () => sendOrder({ sms: true }) });
+          else showToast('전송에 실패했어요. 잠시 후 다시 시도해 주세요', { duration: 3500 });
+          return;
+        }
+        sendBusy = false;
+      }
+      const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      const separator = isIOS ? '&' : '?';
+      const smsUrl = 'sms:' + ORDER_PHONE + separator + 'body=' + encodeURIComponent(text);
+
+      // 1) 문자 앱으로 넘어가기 전에 주문 내역부터 저장
+      if (viaTg) queueSheet(rec);
       let orders = getFromStorage('hm_orders', []);
       if (!Array.isArray(orders)) orders = [];
       orders.unshift(rec);
@@ -3790,7 +3080,7 @@
       if (!Array.isArray(orders)) orders = [];
       if (histSel && !orders.some(o => Number(o.id) === histSel.id)) histSel = null;
       if (histSel) openIds.add(String(histSel.id));
-      let html = '<div class="hist-note">이 휴대폰에만 저장돼요</div>';
+      let html = '<div class="hist-note">이 기기의 주문 내역입니다. 내역을 지워도 전송된 주문은 취소되지 않아요.</div>';
       if (orders.length === 0) {
         html += '<div class="hist-empty">아직 주문 내역이 없어요</div>';
         inner.innerHTML = html;
@@ -4039,6 +3329,7 @@
       sheet.classList.remove('open');
       unlockBody('cats');
       if (wasOpen && commitDraftCats()) {
+        if (view === 'home' || view === 'special') setView('categories');
         displayedCount = 0;
         applyFiltersAndSort({ keepTop: true });
       }
@@ -4147,18 +3438,12 @@
       const chk = await decryptFile('data/check.bin');
       if (!chk || chk.ok !== 1) throw new Error('bad');
     }
-    function showLock(msg) {
-      const lk = document.getElementById('lockScreen');
-      lk.hidden = false;
-      document.getElementById('lockMsg').textContent = msg || '';
-      setTimeout(() => document.getElementById('lockPw').focus(), 50);
-    }
     async function unlock(e) {
       if (e) e.preventDefault();
       const pwEl = document.getElementById('lockPw');
       const btn = document.getElementById('lockBtn');
       const pw = pwEl.value;
-      if (!pw) return;
+      if (!pw || btn.disabled) return;
       btn.disabled = true; btn.textContent = '확인 중…';
       try {
         const key = await deriveKey(pw);
@@ -4167,11 +3452,10 @@
           try { localStorage.setItem(KEY_STORE, b64e(await crypto.subtle.exportKey('raw', key))); } catch (_) {}
         }
         pwEl.value = ''; pwEl.blur();
-        document.getElementById('lockScreen').hidden = true;
         await init();
       } catch (err) {
         CRYPTO_KEY = null;
-        document.getElementById('lockMsg').textContent = '비밀번호가 맞지 않아요';
+        document.getElementById('lockMsg').textContent = err.name === 'OperationError' ? '비밀번호가 맞지 않아요' : '상품을 불러오지 못했어요. 다시 시도해 주세요.';
         pwEl.select();
       } finally {
         btn.disabled = false; btn.textContent = '들어가기';
@@ -4181,6 +3465,10 @@
       try { localStorage.removeItem(KEY_STORE); } catch (_) {}
       location.reload();
     }
+  </script>
+  <script src="assets/store.js"></script>
+  <script src="assets/orders.js"></script>
+  <script>
     (async () => {
       document.getElementById('lockForm').addEventListener('submit', unlock);
       let saved = null;
@@ -4189,14 +3477,13 @@
         try {
           const key = await crypto.subtle.importKey('raw', b64d(saved), { name: 'AES-GCM' }, true, ['decrypt']);
           await tryKey(key);
-          document.getElementById('lockScreen').hidden = true;
           await init();
           return;
         } catch (_) {
           try { localStorage.removeItem(KEY_STORE); } catch (__) {}
         }
       }
-      showLock('');
+      finishStartup();
     })().catch(e => console.error('init() error:', e));
   </script>
 </body>
