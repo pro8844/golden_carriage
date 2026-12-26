@@ -1,0 +1,56 @@
+name: 주문 시트 연결 확인
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the private collector without placing an order
+        env:
+          HM_PW: ${{ secrets.HM_PW }}
+          HM_SHEET_KEY: ${{ secrets.HM_SHEET_KEY }}
+          HM_SHEET_URL: ${{ secrets.HM_SHEET_URL }}
+          HM_SHEET_ID: ${{ secrets.HM_SHEET_ID }}
+        run: |
+          node <<'JS'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          async function configure() {
+            const key = process.env.HM_SHEET_KEY.trim();
+            const endpoint = process.env.HM_SHEET_URL.trim();
+            const id = process.env.HM_SHEET_ID.trim();
+            if (!/^[A-F0-9]{64}$/.test(key) || !/^[\w-]+$/.test(id) ||
+                !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) {
+              throw Error('Invalid collector settings');
+            }
+            const check = await fetch(endpoint, {
+              method:'POST', body:JSON.stringify({key,check:true}), signal:AbortSignal.timeout(45000)
+            });
+            if (!check.ok || !(await check.json()).ok) throw Error('Sheet check failed');
+            console.log('Sheet authentication and header check passed');
+            const meta = JSON.parse(fs.readFileSync('data/meta.json'));
+            const secret = crypto.pbkdf2Sync(process.env.HM_PW.trim().normalize('NFC'),
+              Buffer.from(meta.salt,'base64'), meta.iter, 32, 'sha256');
+            const test = fs.readFileSync('data/check.bin');
+            const verify = crypto.createDecipheriv('aes-256-gcm',secret,test.subarray(0,12));
+            verify.setAuthTag(test.subarray(-16));
+            verify.update(test.subarray(12,-16));
+            verify.final();
+            const iv = crypto.randomBytes(12);
+            const cipher = crypto.createCipheriv('aes-256-gcm',secret,iv);
+            const data = JSON.stringify({endpoint,key,id});
+            fs.writeFileSync('data/record.bin',Buffer.concat([iv,cipher.update(data),cipher.final(),cipher.getAuthTag()]));
+          }
+          configure().catch(error=>{console.error('Configuration failed',error.name);process.exit(1)});
+          JS
+      - name: Publish encrypted configuration
+        run: |
+          git config user.name "golden-carriage-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/record.bin
+          git commit -m "Update encrypted order sheet settings"
+          git push origin HEAD:main
