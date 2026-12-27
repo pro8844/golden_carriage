@@ -321,7 +321,8 @@
       max-width: 320px;
       max-height: 320px;
       width: 100%;
-      height: auto;
+      aspect-ratio: 1;
+      flex: none;
       margin: 0 auto;
       background: white;
       border-radius: 12px;
@@ -1312,7 +1313,7 @@
     // ========== CONFIG ==========
     let ORDER_PHONE = '';   // 암호화된 데이터에서 불러옴
     let ORDER_NAME = '';    // 암호화된 데이터에서 불러옴
-    const APP_VERSION = 'v5.1.0';      // 화면 아래 모퉁이에 표시되는 버전
+    const APP_VERSION = 'v5.1.1';      // 화면 아래 모퉁이에 표시되는 버전
     const APP_BUILD = '2026-12-27';
 
     // ---- 소주·맥주 박스 주문 규칙 (직접 고쳐 쓰는 표) ----
@@ -1778,7 +1779,69 @@
     }
 
 
-    // ---- 상품 사진: 분류별 묶음 파일(thumbs/<분류번호>.json)을 필요할 때만 불러옴 ----
+    // ---- 분류별 암호화 미리보기 + 화면에 가까운 상품의 원본 ----
+    const cardPhotos = '#productList .thumb-wrap, #recBox .thumb-wrap';
+    const photoQueue = new Set();
+    let activePhotos = 0;
+    const photoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting && target.isConnected) photoQueue.add(target);
+        else photoQueue.delete(target);
+      }
+      loadVisiblePhotos();
+    }, {rootMargin: '180px 0px'}) : null;
+
+    function originalUrl(id) {
+      return 'https://www.welfare.mil.kr/shop/imgView.do?p_code=' + encodeURIComponent(id) + '&type=1';
+    }
+
+    function watchCardPhotos() {
+      if (!photoObserver) return;
+      photoObserver.disconnect();
+      photoQueue.clear();
+      document.querySelectorAll(cardPhotos).forEach(el => {
+        if (!el.dataset.original) photoObserver.observe(el);
+      });
+    }
+
+    function loadVisiblePhotos() {
+      // 빠르게 스크롤할 때 지나간 상품은 대기열에서 빼고 동시 요청을 제한한다.
+      for (const el of photoQueue) {
+        if (activePhotos >= 4) break;
+        photoQueue.delete(el);
+        if (!el.isConnected || el.dataset.original) continue;
+        photoObserver.unobserve(el);
+        el.dataset.original = 'loading';
+        activePhotos++;
+        const img = new Image();
+        img.className = 'thumb';
+        img.alt = '';
+        img.decoding = 'async';
+        img.fetchPriority = 'low';
+        img.referrerPolicy = 'no-referrer';
+        const timer = setTimeout(() => { img.removeAttribute('src'); finish(false); }, 15000);
+        function finish(ok) {
+          clearTimeout(timer);
+          img.onload = img.onerror = null;
+          const preview = el.querySelector('img');
+          const size = preview ? Math.max(preview.naturalWidth, preview.naturalHeight) : 0;
+          if (ok && el.isConnected && Math.max(img.naturalWidth, img.naturalHeight) > Math.max(96, size)) {
+            el.dataset.done = '1';
+            el.dataset.original = 'ready';
+            el.classList.remove('noimg');
+            el.replaceChildren(img);
+          } else {
+            el.dataset.original = 'fallback';
+          }
+          activePhotos--;
+          loadVisiblePhotos();
+        }
+        img.onload = () => finish(true);
+        img.onerror = () => finish(false);
+        img.src = originalUrl(el.dataset.id);
+      }
+    }
+
     const thumbChunks = {};   // 분류번호 -> {id: dataURL} | 'loading' | 'fail'
     function thumbKey(c) { return DATA_CATS.indexOf(c); }
     function setThumb(el, src) {
@@ -1786,7 +1849,8 @@
       if (!src) { el.classList.add('noimg'); return; }
       const img = new Image();
       img.className = 'thumb'; img.alt = ''; img.decoding = 'async';
-      img.onerror = () => { img.remove(); el.classList.add('noimg'); };
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = () => { if (el.contains(img)) { img.remove(); el.classList.add('noimg'); } };
       img.src = src;
       el.appendChild(img);
     }
@@ -1795,7 +1859,7 @@
         const k = thumbKey(el.dataset.c);
         const ch = thumbChunks[k];
         if (ch === 'loading') return;
-        if (ch === 'fail') return setThumb(el, 'https://www.welfare.mil.kr/shop/imgView.do?p_code=' + el.dataset.id + '&type=1');
+        if (ch === 'fail') return setThumb(el, photoObserver && el.matches(cardPhotos) ? null : originalUrl(el.dataset.id));
         if (ch) return setThumb(el, ch[el.dataset.id]);
         thumbChunks[k] = 'loading';
         decryptFile('data/t' + k + '.bin')
@@ -1871,6 +1935,7 @@
         list.appendChild(card);
       });
       fillThumbs();
+      watchCardPhotos();
 
       // Result count
       const count = filteredProducts.length;
@@ -2426,12 +2491,15 @@
       // Try to load full-size image
       const fullImg = new Image();
       fullImg.referrerPolicy = 'no-referrer';
+      fullImg.fetchPriority = 'high';
+      fullImg.alt = item.n;
       fullImg.onload = () => {
         if (zoomId !== id) return;
-        imageArea.innerHTML = '';
-        imageArea.appendChild(fullImg);
+        const preview = imageArea.querySelector('img');
+        if (preview && Math.max(fullImg.naturalWidth, fullImg.naturalHeight) <= Math.max(preview.naturalWidth, preview.naturalHeight)) return;
+        imageArea.replaceChildren(fullImg);
       };
-      fullImg.src = 'https://www.welfare.mil.kr/shop/imgView.do?p_code=' + item.id + '&type=1';
+      fullImg.src = originalUrl(item.id);
 
       // Fill missing thumbnails in modal
       if (!thumbSrc) {
