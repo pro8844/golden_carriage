@@ -1076,30 +1076,13 @@
     @keyframes fxFlake { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(-30vw, 110vh) rotate(var(--r, 360deg)); opacity: .9; } }
     @media (prefers-reduced-motion: reduce) { #shipFx .fx-flake { display: none; } }
 
-    /* ===== 이번 달 추천 (온라인 최저가 비교) ===== */
-    .rec-box { margin: 4px 0 14px; }
-    .rec-box[hidden] { display: none; }
-    .rec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
-    .rec-head b { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-fg); }
-    .rec-head span { font-size: 11px; color: var(--color-text-secondary); text-align: right; }
-    .rec-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 8px; margin: 0 -2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-    .rec-row::-webkit-scrollbar { display: none; }
-    .rec-card { position: relative; flex: 0 0 142px; scroll-snap-align: start; background: var(--color-card); border: 1px solid var(--color-border); border-radius: 14px; padding: 8px 8px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 1px 6px rgba(60, 30, 80, 0.06); }
-    .rec-card .thumb-wrap.rec-thumb { width: 100%; height: 96px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .rec-card .rec-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .rec-save { position: absolute; top: 6px; left: 6px; background: var(--color-maple); color: #fff; font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; }
-    .rec-name { font-size: 13px; font-weight: 600; line-height: 1.3; height: 2.6em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--color-fg); margin-top: 3px; }
-    .rec-px { font-size: 15px; font-weight: 800; color: var(--color-maple); font-variant-numeric: tabular-nums; }
-    .rec-on { font-size: 11.5px; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
-    .rec-on s { text-decoration-thickness: 1px; }
-    .rec-save.rec-pop { background: var(--color-olive); }
     .rec-add { margin-top: 4px; min-height: 34px; border-radius: 10px; border: 1.5px solid var(--color-maple); background: transparent; color: var(--color-maple); font-weight: 700; font-size: 13px; cursor: pointer; }
     .rec-add.on { background: var(--color-maple); color: #fff; }
     .zoom-cmp { margin: 6px 0 2px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
     .zoom-cmp b { color: var(--color-maple); }
     .zoom-cmp a { color: inherit; }
   </style>
-  <link rel="stylesheet" href="assets/store.css">
+  <link rel="stylesheet" href="assets/store.css?v=5.1.0">
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -1186,7 +1169,7 @@
       </section>
     </div>
     <div class="wrap content" id="catalog" hidden>
-      <section class="rec-box" id="recBox" hidden aria-label="이번 달 추천"></section>
+      <section class="rec-box" id="recBox" hidden aria-label="이달의 추천"></section>
       <div class="section-head">
         <h2 id="listTitle">전체상품</h2>
         <button data-action="all" id="resetList">전체상품 보기 <svg class="ico"><use href="#arrow"/></svg></button>
@@ -1329,7 +1312,7 @@
     // ========== CONFIG ==========
     let ORDER_PHONE = '';   // 암호화된 데이터에서 불러옴
     let ORDER_NAME = '';    // 암호화된 데이터에서 불러옴
-    const APP_VERSION = 'v5.0.1';      // 화면 아래 모퉁이에 표시되는 버전
+    const APP_VERSION = 'v5.1.0';      // 화면 아래 모퉁이에 표시되는 버전
     const APP_BUILD = '2026-12-27';
 
     // ---- 소주·맥주 박스 주문 규칙 (직접 고쳐 쓰는 표) ----
@@ -1426,6 +1409,7 @@
       // Build search cache
       buildSearchCache();
       itemById = new Map(allProducts.map(i => [i.id, i]));
+      matchPicks(allProducts);
       loadRec();
 
       // Load cart & form state
@@ -2216,6 +2200,7 @@
       });
     }
     function refreshAllCards() {
+      picksById.forEach((_, id) => refreshRecBtn(id));
       document.querySelectorAll('.card').forEach(c => refreshCard(c.id.slice(5)));
     }
     // 장바구니가 한꺼번에 바뀐 뒤 화면을 맞춤
@@ -2282,15 +2267,13 @@
       }
     }
 
-    // ---------- 이번 달 추천 (data/rec.bin) ----------
-    // top: 네이버 쇼핑 클릭량 인기 상품, price: {id: [온라인가(군마트 용량 환산), 설명, 링크]} (쿠팡 수동 조사)
+    // 추천 외 상품 상세의 이전 가격 비교 자료
     let REC = null;
     async function loadRec() {
       try {
         const r = await decryptFile('rec.bin');
-        if (r && (Array.isArray(r.top) || r.price)) { r.top = r.top || []; r.price = r.price || {}; REC = r; }
+        REC = r && r.price ? r : null;
       } catch (_) { REC = null; }
-      renderRec();
     }
     function recPrice(id) { return REC && REC.price && REC.price[id] || null; }
     function recSave(id) {   // 군마트가 싸면 절약률(%) , 아니면 0 이하
@@ -2302,14 +2285,6 @@
       if (!pr || !pr[2]) return '';
       return /^https?:/.test(pr[2]) ? pr[2] : 'https://www.coupang.com' + pr[2];
     }
-    function recIds() {
-      if (!REC) return [];
-      // 1) 온라인보다 5% 이상 싼 상품 (절약률 순)  2) 많이 찾는 인기 상품 (가격 미확인 포함, 온라인이 더 싼 것은 제외)
-      const deals = Object.keys(REC.price).filter(id => itemById.has(id) && recSave(id) >= 5)
-        .sort((x, y) => recSave(y) - recSave(x));
-      const pop = REC.top.filter(id => itemById.has(id) && !deals.includes(id) && !(recSave(id) !== null && recSave(id) < 5));
-      return deals.concat(pop).slice(0, 30);
-    }
     function recBtnHtml(id) {
       const q = cart[id] || 0;
       return q > 0 ? `담음 · ${escapeHtml(qtyLabel(id))}` : '+ 담기';
@@ -2320,39 +2295,20 @@
       b.textContent = recBtnHtml(id);
       b.classList.toggle('on', (cart[id] || 0) > 0);
     }
-    function renderRec() {
-      const box = document.getElementById('recBox');
-      if (!box) return;
-      const ids = recIds();
-      if (!ids.length || quickGroup || currentFilter !== 'all' || searchQuery || !catsAll) { box.hidden = true; return; }
-      box.hidden = false;
-      const title = '이번 달 추천';
-      const notes = [];
-      if (Object.keys(REC.price).length) notes.push(`가격: ${escapeHtml(REC.price_mall || '쿠팡')} ${escapeHtml(REC.price_date || '')} 조사`);
-      if (REC.top.length) notes.push(`인기: ${escapeHtml(REC.basis || '네이버 쇼핑 클릭량')} ${escapeHtml(REC.pop_date || '')}`);
-      box.innerHTML = `<div class="rec-head"><b>${title}</b><span>${notes.join('<br>')}</span></div>` +
-        '<div class="rec-row">' + ids.map(id => {
-          const it = itemById.get(id), pr = recPrice(id), sv = recSave(id);
-          const badge = sv !== null && sv >= 5 ? `<span class="rec-save">-${sv}%</span>` : '<span class="rec-save rec-pop">인기</span>';
-          const on = sv !== null && sv >= 5 ? `<div class="rec-on">쿠팡 <s>${pr[0].toLocaleString('ko-KR')}원</s></div>` : `<div class="rec-on">많이 찾는 상품</div>`;
-          return `<div class="rec-card" role="button" tabindex="0" onclick="openZoom('${id}')">` +
-            `<div class="thumb-wrap rec-thumb" data-id="${id}" data-c="${escapeHtml(it.c)}"></div>` + badge +
-            `<div class="rec-name">${escapeHtml(it.n)}</div>` +
-            `<div class="rec-px">${it.p.toLocaleString('ko-KR')}원</div>` + on +
-            `<button type="button" class="rec-add${(cart[id] || 0) > 0 ? ' on' : ''}" data-id="${id}" onclick="event.stopPropagation(); updateQty('${id}', 1)">${recBtnHtml(id)}</button>` +
-            `</div>`;
-        }).join('') + '</div>';
-      fillThumbs();
-    }
     function zoomCmpHtml(id) {
+      const pick = picksById.get(id);
+      if (pick) {
+        const comparison = comparisonHtml(id);
+        return pick.reason + (comparison ? comparison + `<small>${comparisonNote}</small>` : '');
+      }
       const pr = recPrice(id);
       if (!pr) return '';
       const it = itemById.get(id), on = pr[0], diff = on - it.p, sv = recSave(id);
       const mall = escapeHtml(REC.price_mall || '쿠팡');
       const link = recLink(pr) ? ` · <a href="${escapeHtml(recLink(pr))}" target="_blank" rel="noopener">${mall}에서 보기</a>` : '';
       const head = diff > 0
-        ? `${mall} 최저 <s>${on.toLocaleString('ko-KR')}원</s> → 군마트가 <b>${diff.toLocaleString('ko-KR')}원(${sv}%) 저렴</b>`
-        : `${mall} 최저 ${on.toLocaleString('ko-KR')}원 · <b>온라인 묶음 구매가 ${(-diff).toLocaleString('ko-KR')}원 더 싸요</b>`;
+        ? `${mall} 환산가 <s>${on.toLocaleString('ko-KR')}원</s> → 군마트가 <b>${diff.toLocaleString('ko-KR')}원(${sv}%) 저렴</b>`
+        : `${mall} 환산가 ${on.toLocaleString('ko-KR')}원 · <b>온라인 묶음 구매가 ${(-diff).toLocaleString('ko-KR')}원 더 싸요</b>`;
       return `${head}<br><small>${escapeHtml(pr[1] || '')} · ${escapeHtml(REC.price_date || '')} 조사 · 쿠폰·배송 조건에 따라 달라요${link}</small>`;
     }
 
@@ -3474,6 +3430,7 @@
       location.reload();
     }
   </script>
+  <script src="assets/picks.js?v=5.1.0"></script>
   <script src="assets/store.js?v=5.0.1"></script>
   <script src="assets/orders.js"></script>
   <script>

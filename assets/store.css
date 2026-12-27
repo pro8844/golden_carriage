@@ -63,7 +63,7 @@ h1{font-size:clamp(42px,4vw,58px);font-weight:850;letter-spacing:-.055em;line-he
 .shortcuts button:hover span:before{transform:scale(1.1)}
 .shortcuts button:hover span{background:#f1fadf}
 .section-head{justify-content:space-between;gap:12px;margin:0 0 19px}
-.section-head h2,.rec-head b{font-weight:800;letter-spacing:-.045em;font-size:28px;line-height:1.3;overflow-wrap:anywhere}
+.section-head h2{font-weight:800;letter-spacing:-.045em;font-size:28px;line-height:1.3;overflow-wrap:anywhere}
 .section-head button{flex:none;font-size:14px;color:#60645d}
 .features{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .features button{border-radius:16px;text-align:left;padding:30px 6%;letter-spacing:-.03em}
@@ -118,10 +118,27 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
 .c-bottom .qty-btn:last-child,.rec-add.on{background:#252921;color:white;border-color:transparent}
 .in-cart .c-bottom .qty-btn:last-child{background:var(--color-maple)}
 .rec-box{margin-bottom:40px}
-.rec-row{gap:20px;scrollbar-width:thin}
-.rec-card{border:none;box-shadow:none;padding:0;flex-basis:calc((100% - 80px)/5)}
-.rec-head{margin-bottom:18px}
-.rec-name{font-size:16px}
+.rec-box .section-head p{color:var(--color-olive);font-weight:600;font-size:15px;margin:4px 0 0}
+.rec-nav{display:flex;gap:7px}
+.rec-nav button{height:36px;width:36px;border:1px solid var(--color-border);border-radius:50%;display:grid;place-items:center}
+.rec-nav button:hover{background:var(--color-accent-light)}
+.rec-nav button:first-child svg{transform:rotate(180deg)}
+.rec-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
+.rec-card{min-width:0;flex:0 0 calc((100% - 60px)/4);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;word-break:keep-all;overflow-wrap:anywhere}
+.rec-open{position:relative;text-align:left;display:block;line-height:1.4}
+.rec-card .thumb-wrap.rec-thumb{aspect-ratio:1.2;padding:12%}
+.rec-open:focus-visible,.rec-add:focus-visible{outline-offset:-3px}
+.rec-tag{position:absolute;top:8px;left:8px;font-size:12px;font-weight:700;color:#385c10;background:#e6f5cc;border-radius:6px;padding:4px 8px}
+.rec-name{display:block;font-size:16px;font-weight:700;margin-top:10px;min-height:2.8em}
+.rec-size,.rec-note{font-size:12px;color:var(--color-text-secondary)}
+.rec-reason{display:block;color:#53584e;font-size:14px;margin:6px 0;line-height:1.5}
+.rec-card .rec-px{margin-top:auto}
+.rec-px small{font-size:12px;font-weight:600}
+.rec-compare{font-size:13px;line-height:1.6}
+.rec-compare a{color:var(--color-text-secondary);text-underline-offset:3px}
+.rec-compare strong{display:block;color:var(--color-olive)}
+.rec-card .rec-add{min-height:40px}
+.rec-note{margin:6px 0;line-height:1.5;word-break:keep-all}
 .floating-cart-btn{background:#21251d;box-shadow:0 4px 22px #0002}
 @media(max-width:1050px){
  .campaign{margin-left:8%}
@@ -131,7 +148,7 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
  .nav-border nav{gap:3.4vw}
  .shortcuts button{font-size:14px}
  #productList{grid-template-columns:repeat(4,minmax(0,1fr))}
- .rec-card{flex-basis:22%}
+ .rec-card{flex-basis:calc((100% - 40px)/3)}
 }
 @media(max-width:840px){
  .wrap{width:94%}
@@ -186,7 +203,7 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
  .shortcuts{grid-template-columns:repeat(5,1fr);padding:24px 0 28px;gap:16px 2px}
  .shortcuts span{width:min(15.4vw,79px);margin-bottom:6px}
  .shortcuts button{font-size:clamp(11px,3.2vw,14px)}
- .section-head h2,.rec-head b{font-size:22px}
+ .section-head h2{font-size:22px}
  .section-head button{font-size:13px}
  .section-head{margin-bottom:14px}
  .features{grid-template-columns:1fr;gap:14px}
@@ -198,7 +215,11 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
  .content{margin-top:22px}
  #productList{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
  .rec-row{gap:12px}
- .rec-card{flex-basis:42%}
+ .rec-card{flex-basis:calc((100% - 12px)/2)}
+ .rec-reason,.rec-box .section-head p{font-size:13px}
+ .rec-card .thumb-wrap.rec-thumb{aspect-ratio:1;padding:18% 12% 8%}
+ .rec-tag{top:5px;left:5px;font-size:11px}
+ .rec-card .rec-px{font-size:18px}
  .toolbar{gap:5px;font-size:12px}
  #catBtn,#sort{font-size:12px;padding:0 6px;gap:4px}
  .category-header{font-size:17px}
