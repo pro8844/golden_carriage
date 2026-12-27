@@ -2,55 +2,169 @@
   "from": "2026-10-27",
   "through": "2026-12-27",
   "sources": {
-    "hoot": {"name": "훗군’s 라이프", "date": "2026-11-17", "url": "https://hootgoon.com/px-추천템-군마트에서-꼭-사는-것들/"},
-    "sum": {"name": "숨터", "date": "2026-12-11", "url": "https://sumterclean.com/military-px-shopping-guide/"},
-    "jnote": {"name": "J노트", "date": "2026-12-12", "url": "https://jnote1107.com/px-물품-목록/"},
-    "cicada": {"name": "CicadaAccents", "date": "2026-12-17", "url": "https://cicadaaccents.com/px-화장품-추천-인기-제품-종류와-가격-군마트-구매-방법/"},
-    "park": {"name": "박대리", "date": "2026-12-19", "url": "https://parkdaeri.com/px-추천템-best-15-군마트-화장품-영양제-과자-필수-구매-리스/"}
+    "hoot": {
+      "name": "훗군’s 라이프",
+      "date": "2026-11-17",
+      "url": "https://hootgoon.com/px-추천템-군마트에서-꼭-사는-것들/"
+    },
+    "sum": {
+      "name": "숨터",
+      "date": "2026-12-11",
+      "url": "https://sumterclean.com/military-px-shopping-guide/"
+    },
+    "jnote": {
+      "name": "J노트",
+      "date": "2026-12-12",
+      "url": "https://jnote1107.com/px-물품-목록/"
+    },
+    "cicada": {
+      "name": "CicadaAccents",
+      "date": "2026-12-17",
+      "url": "https://cicadaaccents.com/px-화장품-추천-인기-제품-종류와-가격-군마트-구매-방법/"
+    },
+    "park": {
+      "name": "박대리",
+      "date": "2026-12-19",
+      "url": "https://parkdaeri.com/px-추천템-best-15-군마트-화장품-영양제-과자-필수-구매-리스/"
+    }
   },
   "products": [
     {
-      "name": "닥터지 로얄 블랙스네일 크림 기획", "size": "50ml+15ml",
+      "name": "닥터지 로얄 블랙스네일 크림 기획",
+      "size": "50ml+15ml",
       "reason": "화장대용과 여행용을 한 번에 챙기기 좋아요.",
-      "mentions": ["hoot", "sum", "jnote", "cicada", "park"]
+      "mentions": [
+        "hoot",
+        "sum",
+        "jnote",
+        "cicada",
+        "park"
+      ]
     },
     {
-      "name": "에스앤피 골드 콜라겐 앰플 마스크", "size": "25ml",
+      "name": "에스앤피 골드 콜라겐 앰플 마스크",
+      "size": "25ml",
       "reason": "한 장만 먼저 써 보고 피부에 맞는지 살펴보세요.",
-      "mentions": ["sum", "jnote", "cicada"]
+      "mentions": [
+        "sum",
+        "jnote",
+        "cicada"
+      ],
+      "offer": {
+        "shop": "SNP몰",
+        "price": 10500,
+        "url": "https://www.snpmall.net/product/골드콜라겐-앰플-마스크-10매/228/category/461/display/1/",
+        "sku": "cafe24_snpcos_1_228_P00000IU000B",
+        "listing": "골드콜라겐 앰플 마스크 10매 1개",
+        "require": "25ml",
+        "pack": 10,
+        "unit": "매",
+        "until": "2026-12-31",
+        "checked": "2026-12-27"
+      }
     },
     {
-      "name": "라운드랩 자작나무 수분 선크림 1+1 기획", "size": "본품50ml+본품50ml",
+      "name": "라운드랩 자작나무 수분 선크림 1+1 기획",
+      "size": "본품50ml+본품50ml",
       "reason": "한 개는 집에 두고 한 개는 가방에 넣어 두세요.",
-      "mentions": ["hoot", "cicada"]
+      "mentions": [
+        "hoot",
+        "cicada"
+      ],
+      "offer": {
+        "shop": "11번가 최저가",
+        "price": 23940,
+        "url": "https://catalog.11st.co.kr/pc/459324490?poc=pc&sortCds=DLV_INCLUDE",
+        "sku": "459324490",
+        "listing": "라운드랩 자작나무 수분 선크림 SPF50+ 50ml 2개",
+        "checked": "2026-12-27"
+      }
     },
     {
-      "name": "라운드랩 자작나무 수분 크림 대용량 기획", "size": "본품120ml+증정품4매",
+      "name": "라운드랩 자작나무 수분 크림 대용량 기획",
+      "size": "본품120ml+증정품4매",
       "reason": "매일 쓰는 수분크림을 넉넉하게 장만할 때 좋아요.",
-      "mentions": ["jnote", "cicada"]
+      "mentions": [
+        "jnote",
+        "cicada"
+      ],
+      "offer": {
+        "shop": "올리브영",
+        "price": 25700,
+        "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000166586",
+        "checked": "2026-12-27"
+      }
     },
     {
-      "name": "아이소이 장수진수분크림 70ml 기획", "size": "크림70ml+앰플10ml",
+      "name": "아이소이 장수진수분크림 70ml 기획",
+      "size": "크림70ml+앰플10ml",
       "title": "아이소이 장수진 수분크림 기획",
       "reason": "크림을 사면서 같은 구성의 앰플도 써 볼 수 있어요.",
-      "mentions": ["hoot", "cicada"]
+      "mentions": [
+        "hoot",
+        "cicada"
+      ],
+      "offer": {
+        "shop": "올리브영",
+        "price": 36000,
+        "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000181062",
+        "checked": "2026-12-27"
+      }
     },
     {
-      "name": "라운드랩 1025 독도 토너 대용량 기획", "size": "본품500ml+증정품100m",
+      "name": "라운드랩 1025 독도 토너 대용량 기획",
+      "size": "본품500ml+증정품100m",
       "unit": "본품 500ml + 증정품",
       "reason": "화장솜에 덜어 쓰는 분께 넉넉한 500ml 구성이에요.",
-      "mentions": ["hoot", "cicada"]
+      "mentions": [
+        "hoot",
+        "cicada"
+      ],
+      "offer": {
+        "shop": "올리브영",
+        "price": 27000,
+        "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000137180",
+        "basis": "온라인 500ml + 100ml",
+        "checked": "2026-12-27"
+      }
     },
     {
-      "name": "맥심모카골드마일드 커피믹스", "size": "2.16kg",
+      "name": "맥심모카골드마일드 커피믹스",
+      "size": "2.16kg",
       "title": "맥심 모카골드 마일드 커피믹스",
       "reason": "믹스커피를 자주 마시는 가족이 함께 쓰기 좋아요.",
-      "mentions": ["sum", "jnote"]
+      "mentions": [
+        "sum",
+        "jnote"
+      ],
+      "offer": {
+        "shop": "11번가 최저가",
+        "price": 27450,
+        "url": "https://catalog.11st.co.kr/pc/13632903?poc=pc&sortCds=DLV_INCLUDE",
+        "sku": "13632903",
+        "listing": "맥심 모카골드 마일드 커피믹스 12g 180개입 1개 (180개)",
+        "checked": "2026-12-27"
+      }
     },
     {
-      "name": "신라면", "size": "120G",
+      "name": "신라면",
+      "size": "120G",
       "reason": "낱개로 사거나 식구 수에 맞춰 다섯 봉씩 담아 보세요.",
-      "mentions": ["sum", "jnote"]
+      "mentions": [
+        "sum",
+        "jnote"
+      ],
+      "offer": {
+        "shop": "컬리",
+        "price": 4150,
+        "url": "https://www.kurly.com/goods/5069267",
+        "sku": "5069267",
+        "listing": "[농심] 신라면 멀티 5입",
+        "require": "120g*5개입",
+        "pack": 5,
+        "unit": "봉",
+        "checked": "2026-12-27"
+      }
     }
   ]
 }

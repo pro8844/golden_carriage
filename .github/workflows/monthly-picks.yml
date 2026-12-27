@@ -28,7 +28,7 @@ jobs:
         run: python tools/refresh_picks.py
       - name: 비교가와 확인일 저장
         run: |
-          git add assets/monthly-picks.json
+          git add assets/monthly-picks.json assets/blog-picks.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git config user.name "golden-carriage-bot"
           git config user.email "actions@users.noreply.github.com"

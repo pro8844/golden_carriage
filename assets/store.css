@@ -148,8 +148,12 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
 .blog-picks{margin-top:34px}
 .blog-picks .section-head{margin-bottom:12px}
 .blog-picks ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;padding:0;margin:0;list-style:none}
-.blog-picks li{border-top:1px solid var(--color-border)}
-.blog-item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:15px 4px;height:100%}
+.blog-picks li{border-top:1px solid var(--color-border);padding-bottom:15px}
+.blog-item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:15px 4px 6px}
+.blog-picks .rec-compare{margin-left:130px;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;word-break:keep-all}
+.blog-picks .rec-compare a{color:#565f50;padding:0}
+.blog-picks .rec-compare strong{font-size:14px}
+.blog-picks .rec-compare small{margin:0}
 .blog-item:hover{background:#f8fbf3}
 .blog-rank{flex:none;width:34px;text-align:center;font-size:22px;line-height:1.2;font-weight:800}
 .blog-rank small{font-size:11px;font-weight:600}
@@ -165,7 +169,8 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
 .blog-picks a{color:var(--color-olive);text-underline-offset:3px;padding:4px 0}
 @media(max-width:960px){
  .blog-picks ol{grid-template-columns:minmax(0,1fr)}
- .blog-item{gap:7px;padding:12px 0}
+ .blog-item{gap:7px;padding:12px 0 6px}
+ .blog-picks .rec-compare{margin-left:35px;gap:2px 8px}
  .blog-item .thumb-wrap{width:50px;height:54px;flex-basis:50px;padding:3px}
  .blog-rank{font-size:19px;width:28px}
  .blog-info,.blog-hits{font-size:12px}

@@ -50,6 +50,7 @@ function matchPicks(products, pool, now = Date.now()) {
 }
 
 let blogSection = '';
+const blogPicksById = new Map();
 function blogRanking(products, data) {
   if (!Array.isArray(data?.products) || !data.sources) return [];
   const lookup = catalogLookup(products, data.products);
@@ -76,7 +77,8 @@ function blogRanking(products, data) {
   return rows;
 }
 
-function blogHtml(products, data) {
+function blogHtml(products, data, monthly = []) {
+  blogPicksById.clear();
   const rows = blogRanking(products, data);
   if (!rows.length) return '';
   const used = [...new Set(rows.flatMap(row => row.mentions))];
@@ -85,22 +87,26 @@ function blogHtml(products, data) {
     return `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.name)} · ${escapeHtml(s.date.slice(5))} ↗</a>`;
   }).join('');
   const cards = rows.map(({item, pick, count, rank, tie, mentions}) => {
+    // Reuse shared prices even when that product rotates out of the monthly row.
+    const shared = monthly.find(p => p.name === pick.name && p.size === pick.size && p.vendor === pick.vendor);
+    const entry = {...pick, offer: shared?.offer || pick.offer};
+    blogPicksById.set(item.id, entry);
     const title = escapeHtml(pick.title || pick.name);
     const names = mentions.map(key => data.sources[key].name).join(', ');
     return `<li><button type="button" class="blog-item" onclick="openZoom('${item.id}')">
       <span class="blog-rank">${tie ? '<small>공동</small>' : ''}${rank}<small>위</small></span>
       <span class="thumb-wrap" data-id="${item.id}" data-c="${escapeHtml(item.c)}"></span>
       <span class="blog-info"><b>${title}</b>
-        <span>${escapeHtml(pick.unit || item.s)} · <strong>${item.p.toLocaleString('ko-KR')}원</strong></span>
+        <span>${escapeHtml(pick.unit || item.s)} · 군마트 <strong>${item.p.toLocaleString('ko-KR')}원</strong></span>
         <span>${escapeHtml(pick.reason)}</span>
       </span>
       <span class="blog-hits" title="${escapeHtml(names)}">${count}곳</span>
-    </button></li>`;
+    </button>${priceComparison(item, entry)}</li>`;
   }).join('');
   return `<section class="blog-picks" aria-labelledby="blog-heading">
     <div class="section-head"><div><h2 id="blog-heading">블로그 인기 추천</h2>
       <p>${escapeHtml(data.from)} ~ ${escapeHtml(data.through)} · 블로그 ${used.length}곳 언급순</p></div></div>
-    <ol>${cards}</ol>
+    <ol>${cards}</ol><p class="rec-note">${comparisonNote} · 묶음은 낱개로 환산</p>
     <details><summary>집계 기준과 원문 보기</summary>
       <p>두 곳 이상에서 소개한 상품을 골랐어요. 같은 제품은 포장 단위가 달라도 블로그당 한 번만 세고, 동점은 공동 순위로 표시했어요. 판매량 순위와는 다를 수 있어요. 규격과 가격은 현재 군마트 목록 기준이에요.</p>
       <div>${links}</div>
@@ -109,26 +115,29 @@ function blogHtml(products, data) {
 
 function comparisonActive(offer, now = Date.now()) {
   if (!Number.isSafeInteger(offer?.price) || offer.price <= 0) return false;
+  if (offer.until && !(now <= Date.parse(offer.until + 'T23:59:59.999+09:00'))) return false;
   const age = now - Date.parse(offer.checked + 'T00:00:00+09:00');
   return age >= 0 && age < 32 * 86400000;
 }
 
 const comparisonNote = `판매처 표시가 기준 · 배송비와 추가 쿠폰 제외`;
-function comparisonHtml(id) {
-  const pick = picksById.get(id);
-  if (!pick) return '';
-  const offer = pick.offer;
-  if (!comparisonActive(offer)) {
+function priceComparison(item, pick, now = Date.now()) {
+  const offer = /^https:\/\//.test(pick.offer?.url) ? pick.offer : null;
+  const pack = offer?.pack ?? 1;
+  if (!comparisonActive(offer, now) || !Number.isSafeInteger(pack) || pack < 1) {
     const search = 'https://search.shopping.naver.com/search/all?query=' + encodeURIComponent(pick.name + ' ' + pick.size);
     return `<div class="rec-compare"><a href="${escapeHtml(offer?.url || search)}" target="_blank" rel="noopener noreferrer">${escapeHtml(offer?.shop || '네이버쇼핑')} 현재가 확인 ↗</a>
       <strong>판매처에서 가격을 확인해 주세요</strong></div>`;
   }
-  const diff = offer.price - itemById.get(id).p;
+  const price = Math.round(offer.price / pack);
+  const diff = price - item.p;
   const amount = Math.abs(diff).toLocaleString('ko-KR') + '원';
+  const bundle = pack > 1 ? `${pack}${offer.unit} ${offer.price.toLocaleString('ko-KR')}원 → 1${offer.unit} ` : '';
+  const basis = offer.basis ? `<span>${escapeHtml(offer.basis)}</span> ` : '';
   const label = offer.reference ? `${offer.reference} · ${amount} 차이` : diff === 0 ? '같은 가격' :
-    `${diff > 0 ? '군마트가' : '온라인이'} ${amount} 저렴`;
+    `${diff > 0 ? '군마트가' : '온라인이'} ${pack > 1 ? '1' + offer.unit + '당 ' : ''}${amount} 저렴`;
   return `<div class="rec-compare">
-    <a href="${escapeHtml(offer.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(offer.shop)}${offer.reference ? ' 참고가' : ''} ${offer.price.toLocaleString('ko-KR')}원 ↗</a>
+    ${basis}<a href="${escapeHtml(offer.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(offer.shop)}${offer.reference ? ' 참고가' : ''} ${escapeHtml(bundle)}${price.toLocaleString('ko-KR')}원 ↗</a>
     <strong>${escapeHtml(label)}</strong><small class="rec-note">${escapeHtml(offer.checked)} 확인</small></div>`;
 }
 
@@ -229,7 +238,7 @@ function renderRec() {
   const cards = Array.from(picksById, ([id, pick]) => {
     const it = itemById.get(id);
     const name = escapeHtml(pick.title || pick.name);
-    const comparison = comparisonHtml(id);
+    const comparison = priceComparison(it, pick);
     if (comparisonActive(pick.offer)) note = `<p class="rec-note">${comparisonNote}</p>`;
     return `<article class="rec-card">
       <button type="button" class="rec-open" onclick="openZoom('${id}')" aria-label="${name} 상세 보기">

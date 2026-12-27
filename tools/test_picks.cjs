@@ -36,7 +36,8 @@ assert.equal(picksById.size, 0);
 console.log('KST rotation, availability and expiry OK');
 
 const blogs = require('../assets/blog-picks.json');
-const {blogRanking, blogHtml} = vm.runInNewContext(code + '\n({blogRanking, blogHtml})',
+const {blogRanking, blogHtml, priceComparison, blogPicksById} = vm.runInNewContext(
+  code + '\n({blogRanking, blogHtml, priceComparison, blogPicksById})',
   {URL, escapeHtml: value => String(value)});
 const catalog = blogs.products.map(({name, size, vendor}, id) => ({
   id, n: '(영외) ' + name, s: size, v: vendor, c:'test', p:1000
@@ -49,9 +50,20 @@ for (const [index, row] of ranking.entries()) {
   assert.equal(row.rank, ranking.findIndex(r => r.count === row.count) + 1);
   if (index) assert.ok(row.count <= ranking[index-1].count);
 }
-const html = blogHtml(catalog, blogs);
+const html = blogHtml(catalog, blogs, pool);
 assert.equal((html.match(/class="blog-item"/g) || []).length, ranking.length);
-assert.equal((html.match(/<a href=/g) || []).length, Object.keys(blogs.sources).length);
+assert.equal((html.match(/class="rec-compare"/g) || []).length, ranking.length);
+assert.equal((html.split('<details>')[1].match(/<a href=/g) || []).length, Object.keys(blogs.sources).length);
+assert.equal(blogPicksById.size, ranking.length);
+const pack = {name:'마스크', size:'25ml', offer:{shop:'몰', url:'https://example.com', price:10500,
+  checked:'2027-01-01', until:'2027-01-02', pack:10, unit:'매'}};
+const compare = (p, time=jan) => priceComparison({p}, pack, time);
+assert.match(compare(590), /10매 10,500원 → 1매 1,050원/);
+assert.match(compare(590), /군마트가 1매당 460원 저렴/);
+assert.match(compare(1100), /온라인이 1매당 50원 저렴/);
+assert.match(compare(1050), /같은 가격/);
+assert.doesNotMatch(compare(590, jan + 2*86400000), /저렴|10,500/);
+assert.match(priceComparison({p:100}, {name:'test',size:'1개'}), /현재가 확인/);
 assert.equal(blogHtml([], blogs), '');
 assert.equal(blogHtml(catalog, null), '');
 const duplicate = structuredClone(blogs);
