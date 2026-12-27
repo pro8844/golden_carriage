@@ -34,6 +34,9 @@ nav button:last-child .ico{width:16px}
 [data-theme=beauty]{--tint:#c8ebd7;--art:url('themes.webp');--size:100% 200%;--position:center top}
 [data-theme=snack]{--tint:#ffc6c3;--art:url('themes.webp');--size:100% 200%;--position:center bottom}
 .hero,.features button{background:var(--tint);overflow:hidden;position:relative;isolation:isolate}
+@media(prefers-reduced-motion:no-preference){
+ .hero{transition:background-color .34s ease}
+}
 .stage{position:relative;height:clamp(350px,30.8vw,430px);display:flex;align-items:center}
 .photo{position:absolute;background:var(--art) var(--position)/var(--size) no-repeat;aspect-ratio:1.5;z-index:-1;height:93%;right:4%;top:3.5%;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(0deg,transparent,#000 2% 98%,transparent);mask-composite:intersect}
 .campaign{margin-left:10%;padding-bottom:6px}
@@ -120,9 +123,13 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
 .rec-box .section-head p{color:var(--color-olive);font-weight:600;font-size:15px;margin:4px 0 0}
 .rec-nav{display:flex;gap:7px}
 .rec-nav button{height:36px;width:36px;border:1px solid var(--color-border);border-radius:50%;display:grid;place-items:center}
-.rec-nav button:hover{background:var(--color-accent-light)}
+.rec-nav button:enabled:hover{background:var(--color-accent-light)}
+.rec-nav button:disabled{opacity:.36;cursor:default}
 .rec-nav button:first-child svg{transform:rotate(180deg)}
-.rec-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
+.rec-row{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
+.rec-row.moving{scroll-snap-type:none}
+.rec-open{user-select:none;-webkit-user-select:none}
+.rec-row.moving .rec-open{cursor:grabbing}
 .rec-card{min-width:0;flex:0 0 calc((100% - 60px)/4);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;word-break:keep-all;overflow-wrap:anywhere}
 .rec-open{position:relative;text-align:left;display:block;line-height:1.4}
 .rec-card .thumb-wrap.rec-thumb{aspect-ratio:1.2;padding:12%}

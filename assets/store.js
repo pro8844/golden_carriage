@@ -50,6 +50,7 @@ const slides = [
 let slide = 0;
 const dots = document.querySelectorAll('.dots button');
 function showSlide(i) {
+  const direction = Math.sign(i - slide);
   slide = (i + slides.length) % slides.length;
   const [theme,kicker,title,sub,cta,act] = slides[slide];
   hero.dataset.theme = theme;
@@ -59,6 +60,12 @@ function showSlide(i) {
   byId('heroLink').firstChild.data = cta;
   byId('heroLink').dataset.action = act;
   dots.forEach((dot,n) => dot.setAttribute('aria-pressed', n === slide));
+  if (direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const el of hero.querySelectorAll('.campaign,.photo')) {
+      el.animate?.([{translate: (direction * 48) + 'px 0', opacity: .25}, {translate:'0 0', opacity:1}],
+        {duration:340, easing:'cubic-bezier(.2,.7,.25,1)'});
+    }
+  }
 }
 dots.forEach((dot,i) => dot.onclick = () => showSlide(i));
 hero.querySelector('.prev').onclick = () => showSlide(slide - 1);
