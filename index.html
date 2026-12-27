@@ -16,6 +16,10 @@
     try {
       if (localStorage.getItem(KEY_STORE)) initialMeta = fetchMeta().catch(() => null);
     } catch (_) {}
+    // 캐시를 지원하지 않는 브라우저에서는 기존 방식으로 사진을 불러온다.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./photo-cache.js', {scope: './'}).catch(() => {});
+    }
     // 할로윈(10/20~11/1) · 크리스마스(11/25~12/31) 기간에는 자동으로 테마가 바뀌어요.
     // 미리보기: ?theme=halloween / ?theme=christmas / ?theme=autumn
     (function () {
@@ -1320,7 +1324,7 @@
     // ========== CONFIG ==========
     let ORDER_PHONE = '';   // 암호화된 데이터에서 불러옴
     let ORDER_NAME = '';    // 암호화된 데이터에서 불러옴
-    const APP_VERSION = 'v5.1.2';      // 화면 아래 모퉁이에 표시되는 버전
+    const APP_VERSION = 'v5.1.3';      // 화면 아래 모퉁이에 표시되는 버전
     const APP_BUILD = '2026-12-27';
 
     // ---- 소주·맥주 박스 주문 규칙 (직접 고쳐 쓰는 표) ----
@@ -1799,7 +1803,14 @@
     }, {rootMargin: '280px 0px'}) : null;
 
     function originalUrl(id) {
-      return 'https://www.welfare.mil.kr/shop/imgView.do?p_code=' + encodeURIComponent(id) + '&type=1';
+      const version = navigator.serviceWorker?.controller && ENC_META ? '&v=' + ENC_META.ver : '';
+      return 'https://www.welfare.mil.kr/shop/imgView.do?p_code=' + encodeURIComponent(id) + '&type=1' + version;
+    }
+
+    function confirmPhoto(url) {
+      try {
+        navigator.serviceWorker?.controller?.postMessage({type: 'photo-ok', url});
+      } catch (_) {}
     }
 
     // 세로 스크롤과 추천 목록의 가로 스크롤 중에는 원본 요청과 화면 교체를 미룬다.
@@ -1856,8 +1867,9 @@
         await img.decode();
         const preview = el.querySelector('img');
         const size = preview ? Math.max(preview.naturalWidth, preview.naturalHeight) : 0;
-        if (el.isConnected && Math.max(img.naturalWidth, img.naturalHeight) > Math.max(96, size)) {
-          preparedPhotos.push({el, img});
+        if (Math.max(img.naturalWidth, img.naturalHeight) > Math.max(96, size)) {
+          confirmPhoto(img.src);
+          if (el.isConnected) preparedPhotos.push({el, img});
         }
       } catch (_) {
         // 연결 실패 또는 시간 초과 시 미리보기 유지
@@ -2532,6 +2544,7 @@
       fullImg.fetchPriority = 'high';
       fullImg.alt = item.n;
       fullImg.onload = () => {
+        if (Math.max(fullImg.naturalWidth, fullImg.naturalHeight) > 96) confirmPhoto(fullImg.src);
         if (zoomId !== id) return;
         const preview = imageArea.querySelector('img');
         if (preview && Math.max(fullImg.naturalWidth, fullImg.naturalHeight) <= Math.max(preview.naturalWidth, preview.naturalHeight)) return;
@@ -3498,7 +3511,9 @@
       if (!r.ok) throw new Error('fetch ' + r.status);
       const buf = new Uint8Array(await r.arrayBuffer());
       const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, CRYPTO_KEY, buf.slice(12));
-      return JSON.parse(new TextDecoder().decode(pt));
+      const data = JSON.parse(new TextDecoder().decode(pt));
+      if (/^data\/t\d+\.bin$/.test(path)) confirmPhoto(r.url);
+      return data;
     }
     async function tryKey(key) {
       CRYPTO_KEY = key;
