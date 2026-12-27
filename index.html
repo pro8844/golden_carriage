@@ -1094,7 +1094,7 @@
     .zoom-cmp b { color: var(--color-maple); }
     .zoom-cmp a { color: inherit; }
   </style>
-  <link rel="stylesheet" href="assets/store.css?v=5.1.4">
+  <link rel="stylesheet" href="assets/store.css?v=5.3.0">
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -1181,7 +1181,7 @@
       </section>
     </div>
     <div class="wrap content" id="catalog" hidden>
-      <section class="rec-box" id="recBox" hidden aria-label="이달의 추천"></section>
+      <section class="rec-box" id="recBox" hidden aria-label="추천 상품"></section>
       <div class="section-head">
         <h2 id="listTitle">전체상품</h2>
         <button data-action="all" id="resetList">전체상품 보기 <svg class="ico"><use href="#arrow"/></svg></button>
@@ -1324,7 +1324,7 @@
     // ========== CONFIG ==========
     let ORDER_PHONE = '';   // 암호화된 데이터에서 불러옴
     let ORDER_NAME = '';    // 암호화된 데이터에서 불러옴
-    const APP_VERSION = 'v5.2.0';      // 화면 아래 모퉁이에 표시되는 버전
+    const APP_VERSION = 'v5.3.0';      // 화면 아래 모퉁이에 표시되는 버전
     const APP_BUILD = '2026-12-27';
 
     // ---- 소주·맥주 박스 주문 규칙 (직접 고쳐 쓰는 표) ----
@@ -1400,10 +1400,11 @@
     async function init() {
       // Load products
       try {
-        const [data, tg, pool] = await Promise.all([
+        const [data, tg, pool, blogs] = await Promise.all([
           decryptFile('data/p.bin'),
           decryptFile('data/tg.bin').catch(() => null),
-          loadMonthlyPicks()
+          loadMonthlyPicks(),
+          loadPickData('blog-picks.json')
         ]);
         ORDER_PHONE = (data.config && data.config.phone) || '';
         ORDER_NAME = (data.config && data.config.name) || '';
@@ -1413,6 +1414,8 @@
         // 담배는 제외
         allProducts = (data.items || []).filter(i => i.c !== '담배');
         matchPicks(allProducts, pool);
+        try { blogSection = blogHtml(allProducts, blogs); }
+        catch { blogSection = ''; }
         DATA_CATS = data.cats || [];
         allCategories = (data.cats || []).filter(c => allProducts.some(i => i.c === c));
         document.getElementById('updated-date').textContent = data.updated || '-';
@@ -3557,7 +3560,7 @@
       location.reload();
     }
   </script>
-  <script src="assets/picks.js?v=5.2.0"></script>
+  <script src="assets/picks.js?v=5.3.0"></script>
   <script src="assets/store.js?v=5.1.4"></script>
   <script src="assets/orders.js"></script>
   <script>

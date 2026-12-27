@@ -34,3 +34,31 @@ assert.equal(picksById.size, 0);
 matchPicks(items, [], jan);
 assert.equal(picksById.size, 0);
 console.log('KST rotation, availability and expiry OK');
+
+const blogs = require('../assets/blog-picks.json');
+const {blogRanking, blogHtml} = vm.runInNewContext(code + '\n({blogRanking, blogHtml})',
+  {URL, escapeHtml: value => String(value)});
+const catalog = blogs.products.map(({name, size, vendor}, id) => ({
+  id, n: '(영외) ' + name, s: size, v: vendor, c:'test', p:1000
+}));
+const ranking = blogRanking(catalog, blogs);
+assert.ok(ranking.length > 0);
+assert.equal(ranking.length, blogs.products.length);
+for (const [index, row] of ranking.entries()) {
+  assert.equal(row.count, row.pick.mentions.length);
+  assert.equal(row.rank, ranking.findIndex(r => r.count === row.count) + 1);
+  if (index) assert.ok(row.count <= ranking[index-1].count);
+}
+const html = blogHtml(catalog, blogs);
+assert.equal((html.match(/class="blog-item"/g) || []).length, ranking.length);
+assert.equal((html.match(/<a href=/g) || []).length, Object.keys(blogs.sources).length);
+assert.equal(blogHtml([], blogs), '');
+assert.equal(blogHtml(catalog, null), '');
+const duplicate = structuredClone(blogs);
+const key = duplicate.products[0].mentions[0];
+duplicate.sources.alias = duplicate.sources[key];
+duplicate.sources.old = {date:'2000-01-01', url:'https://old.example.org'};
+duplicate.products[0].mentions = [key, key, 'alias', 'old'];
+assert.equal(blogRanking(catalog, duplicate).length, ranking.length - 1);
+assert.equal(blogRanking(catalog.slice(1), blogs).length, ranking.length - 1);
+console.log('Blog references, dates, deduplication and ranks OK');

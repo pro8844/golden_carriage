@@ -1,27 +1,35 @@
 // Public offers only. Match names and sizes against the decrypted local catalog.
-async function loadMonthlyPicks() {
+async function loadPickData(file) {
   for (const cache of ['no-cache', 'only-if-cached']) {
     try {
-      const res = await fetch('assets/monthly-picks.json', {cache, mode: 'same-origin', signal: AbortSignal.timeout?.(4000)});
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) return data.filter(p => p?.name && p.size && /^https:\/\//.test(p.offer?.url));
-      }
+      const res = await fetch('assets/' + file, {cache, mode: 'same-origin', signal: AbortSignal.timeout?.(4000)});
+      if (res.ok) return await res.json();
     } catch { /* Keep shopping available if recommendations cannot be loaded. */ }
   }
-  return [];
+  return null;
+}
+
+async function loadMonthlyPicks() {
+  const data = await loadPickData('monthly-picks.json');
+  return Array.isArray(data) ? data.filter(p => p?.name && p.size && /^https:\/\//.test(p.offer?.url)) : [];
 }
 
 const picksById = new Map();
 const koreanDate = now => new Date(now + 9 * 3600000);
-function matchPicks(products, pool, now = Date.now()) {
+function catalogLookup(products, pool) {
   const key = s => String(s || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
-  picksById.clear();
   const candidates = new Map(pool.map(pick => [key(pick.name), []]));
   for (const product of products) {
     const name = key((product.n || '').replace(/^\((영외|동계)\)\s*/, ''));
     candidates.get(name)?.push(product);
   }
+  return pick => candidates.get(key(pick.name)).find(it =>
+    it.p > 0 && key(it.s) === key(pick.size) && (!pick.vendor || key(it.v) === key(pick.vendor)));
+}
+
+function matchPicks(products, pool, now = Date.now()) {
+  picksById.clear();
+  const lookup = catalogLookup(products, pool);
   // Rotate by three positions each month, starting with the December 2026 selection.
   if (!pool.length) return;
   const date = koreanDate(now);
@@ -32,14 +40,71 @@ function matchPicks(products, pool, now = Date.now()) {
   rotated.sort((a, b) => Number(comparisonActive(b.offer, now)) - Number(comparisonActive(a.offer, now)));
   for (const pick of rotated) {
     if (tags.has(pick.tag)) continue;
-    const item = candidates.get(key(pick.name)).find(it =>
-      it.p > 0 && key(it.s) === key(pick.size) && (!pick.vendor || key(it.v) === key(pick.vendor)));
+    const item = lookup(pick);
     if (item && !picksById.has(item.id)) {
       picksById.set(item.id, pick);
       tags.add(pick.tag);
       if (picksById.size === 8) break;
     }
   }
+}
+
+let blogSection = '';
+function blogRanking(products, data) {
+  if (!Array.isArray(data?.products) || !data.sources) return [];
+  const lookup = catalogLookup(products, data.products);
+  const seen = new Set();
+  const rows = [];
+  for (const pick of data.products) {
+    const item = lookup(pick);
+    if (!item || seen.has(item.id)) continue;
+    const sources = new Map();
+    for (const key of pick.mentions) {
+      const s = data.sources[key];
+      if (!s || s.date < data.from || s.date > data.through || !/^https:\/\//.test(s.url)) continue;
+      sources.set(new URL(s.url).hostname.replace(/^www\./, ''), key);
+    }
+    if (sources.size < 2) continue;
+    seen.add(item.id);
+    rows.push({item, pick, mentions:[...sources.values()], count:sources.size});
+  }
+  rows.sort((a,b) => b.count - a.count);
+  rows.forEach((row,i) => {
+    row.rank = rows[i-1]?.count === row.count ? rows[i-1].rank : i + 1;
+    row.tie = row.rank !== i + 1 || rows[i+1]?.count === row.count;
+  });
+  return rows;
+}
+
+function blogHtml(products, data) {
+  const rows = blogRanking(products, data);
+  if (!rows.length) return '';
+  const used = [...new Set(rows.flatMap(row => row.mentions))];
+  const links = used.map(key => {
+    const s = data.sources[key];
+    return `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.name)} · ${escapeHtml(s.date.slice(5))} ↗</a>`;
+  }).join('');
+  const cards = rows.map(({item, pick, count, rank, tie, mentions}) => {
+    const title = escapeHtml(pick.title || pick.name);
+    const names = mentions.map(key => data.sources[key].name).join(', ');
+    return `<li><button type="button" class="blog-item" onclick="openZoom('${item.id}')">
+      <span class="blog-rank">${tie ? '<small>공동</small>' : ''}${rank}<small>위</small></span>
+      <span class="thumb-wrap" data-id="${item.id}" data-c="${escapeHtml(item.c)}"></span>
+      <span class="blog-info"><b>${title}</b>
+        <span>${escapeHtml(pick.unit || item.s)} · <strong>${item.p.toLocaleString('ko-KR')}원</strong></span>
+        <span>${escapeHtml(pick.reason)}</span>
+      </span>
+      <span class="blog-hits" title="${escapeHtml(names)}">${count}곳</span>
+    </button></li>`;
+  }).join('');
+  return `<section class="blog-picks" aria-labelledby="blog-heading">
+    <div class="section-head"><div><h2 id="blog-heading">블로그 인기 추천</h2>
+      <p>${escapeHtml(data.from)} ~ ${escapeHtml(data.through)} · 블로그 ${used.length}곳 언급순</p></div></div>
+    <ol>${cards}</ol>
+    <details><summary>집계 기준과 원문 보기</summary>
+      <p>두 곳 이상에서 소개한 상품을 골랐어요. 같은 제품은 포장 단위가 달라도 블로그당 한 번만 세고, 동점은 공동 순위로 표시했어요. 판매량 순위와는 다를 수 있어요. 규격과 가격은 현재 군마트 목록 기준이에요.</p>
+      <div>${links}</div>
+    </details></section>`;
 }
 
 function comparisonActive(offer, now = Date.now()) {
@@ -157,8 +222,9 @@ function bindPickRow(box) {
 
 function renderRec() {
   const box = document.getElementById('recBox');
-  box.hidden = !picksById.size || quickGroup || currentFilter !== 'all' || searchQuery || !catsAll;
+  box.hidden = (!picksById.size && !blogSection) || quickGroup || currentFilter !== 'all' || searchQuery || !catsAll;
   if (box.hidden) return;
+  if (!picksById.size) { box.innerHTML = blogSection; return; }
   let note = '';
   const cards = Array.from(picksById, ([id, pick]) => {
     const it = itemById.get(id);
@@ -184,6 +250,6 @@ function renderRec() {
       <button type="button" aria-controls="pickRow" aria-label="이전 추천 상품"><svg class="ico"><use href="#arrow"/></svg></button>
       <button type="button" aria-controls="pickRow" aria-label="다음 추천 상품"><svg class="ico"><use href="#arrow"/></svg></button>
     </div>
-  </div><div class="rec-row" id="pickRow" tabindex="0" role="group" aria-label="추천 상품 목록">${cards}</div>${note}`;
+  </div><div class="rec-row" id="pickRow" tabindex="0" role="group" aria-label="추천 상품 목록">${cards}</div>${note}${blogSection}`;
   bindPickRow(box);
 }

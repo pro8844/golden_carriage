@@ -145,6 +145,33 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
 .rec-compare strong{display:block;color:var(--color-olive)}
 .rec-card .rec-add{min-height:40px}
 .rec-note{margin:6px 0;line-height:1.5;word-break:keep-all}
+.blog-picks{margin-top:34px}
+.blog-picks .section-head{margin-bottom:12px}
+.blog-picks ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;padding:0;margin:0;list-style:none}
+.blog-picks li{border-top:1px solid var(--color-border)}
+.blog-item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:15px 4px;height:100%}
+.blog-item:hover{background:#f8fbf3}
+.blog-rank{flex:none;width:34px;text-align:center;font-size:22px;line-height:1.2;font-weight:800}
+.blog-rank small{font-size:11px;font-weight:600}
+.blog-rank small:first-child{display:block}
+.blog-picks li:first-child .blog-rank{color:var(--color-olive)}
+.blog-item .thumb-wrap{width:68px;height:68px;flex:0 0 68px;padding:6px;border:0}
+.blog-info{display:grid;gap:3px;line-height:1.45;font-size:13px;color:#61665e;word-break:keep-all;overflow-wrap:anywhere}
+.blog-info b,.blog-info strong{font-size:15px;color:var(--ink)}
+.blog-hits{margin-left:auto;font-size:13px;font-weight:700;color:#41680b;background:#edf7dd;white-space:nowrap;border-radius:20px;padding:5px 10px}
+.blog-picks details{font-size:13px;line-height:1.6;color:#555c50;border-top:1px solid var(--color-border)}
+.blog-picks summary{cursor:pointer;font-weight:600;padding:12px 0}
+.blog-picks details div{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+.blog-picks a{color:var(--color-olive);text-underline-offset:3px;padding:4px 0}
+@media(max-width:960px){
+ .blog-picks ol{grid-template-columns:minmax(0,1fr)}
+ .blog-item{gap:7px;padding:12px 0}
+ .blog-item .thumb-wrap{width:50px;height:54px;flex-basis:50px;padding:3px}
+ .blog-rank{font-size:19px;width:28px}
+ .blog-info,.blog-hits{font-size:12px}
+ .blog-hits{padding:4px 7px}
+ .blog-info b,.blog-info strong{font-size:14px}
+}
 .floating-cart-btn{background:#21251d;box-shadow:0 4px 22px #0002}
 @media(max-width:1050px){
  .campaign{margin-left:8%}
