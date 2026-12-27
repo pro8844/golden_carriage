@@ -1,0 +1,41 @@
+name: 이달의 추천 비교가 갱신
+
+on:
+  schedule:
+    - cron: '17 1 1 * *' # 매월 1일 10시 17분 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: monthly-picks
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 상품 선택 및 가격 검증 테스트
+        run: |
+          python -m unittest discover -s tools -p 'test_picks.py'
+          node tools/test_picks.cjs
+      - name: 공개 판매처의 동일 상품 확인
+        run: python tools/refresh_picks.py
+      - name: 비교가와 확인일 저장
+        run: |
+          git add assets/monthly-picks.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git config user.name "golden-carriage-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "이달의 추천 비교가 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git push
+      - name: GitHub Pages 재빌드
+        if: github.ref == 'refs/heads/main' && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

@@ -1324,7 +1324,7 @@
     // ========== CONFIG ==========
     let ORDER_PHONE = '';   // 암호화된 데이터에서 불러옴
     let ORDER_NAME = '';    // 암호화된 데이터에서 불러옴
-    const APP_VERSION = 'v5.1.4';      // 화면 아래 모퉁이에 표시되는 버전
+    const APP_VERSION = 'v5.2.0';      // 화면 아래 모퉁이에 표시되는 버전
     const APP_BUILD = '2026-12-27';
 
     // ---- 소주·맥주 박스 주문 규칙 (직접 고쳐 쓰는 표) ----
@@ -1400,9 +1400,10 @@
     async function init() {
       // Load products
       try {
-        const [data, tg] = await Promise.all([
+        const [data, tg, pool] = await Promise.all([
           decryptFile('data/p.bin'),
-          decryptFile('data/tg.bin').catch(() => null)
+          decryptFile('data/tg.bin').catch(() => null),
+          loadMonthlyPicks()
         ]);
         ORDER_PHONE = (data.config && data.config.phone) || '';
         ORDER_NAME = (data.config && data.config.name) || '';
@@ -1411,6 +1412,7 @@
         applySendMode();
         // 담배는 제외
         allProducts = (data.items || []).filter(i => i.c !== '담배');
+        matchPicks(allProducts, pool);
         DATA_CATS = data.cats || [];
         allCategories = (data.cats || []).filter(c => allProducts.some(i => i.c === c));
         document.getElementById('updated-date').textContent = data.updated || '-';
@@ -1419,7 +1421,6 @@
       }
 
       itemById = new Map(allProducts.map(i => [i.id, i]));
-      matchPicks(allProducts);
       loadRec();
 
       // Load cart & form state
@@ -2420,7 +2421,7 @@
       const pick = picksById.get(id);
       if (pick) {
         const comparison = comparisonHtml(id);
-        return pick.reason + comparison + (pick.offer && comparisonActive() ? `<small>${comparisonNote}</small>` : '');
+        return escapeHtml(pick.reason) + comparison + (comparisonActive(pick.offer) ? `<small>${comparisonNote}</small>` : '');
       }
       const pr = recPrice(id);
       if (!pr) return '';
@@ -3556,7 +3557,7 @@
       location.reload();
     }
   </script>
-  <script src="assets/picks.js?v=5.1.4"></script>
+  <script src="assets/picks.js?v=5.2.0"></script>
   <script src="assets/store.js?v=5.1.4"></script>
   <script src="assets/orders.js"></script>
   <script>
