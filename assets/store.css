@@ -103,8 +103,7 @@ dialog p{font-size:14px;color:var(--color-muted);margin:8px 0 18px;word-break:ke
 #productList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px;padding:18px 0}
 .category-header{grid-column:1/-1;font-size:19px;font-weight:700;margin:8px 0 -10px}
 .card{position:relative}
-.c-row>.thumb-wrap,.rec-card .thumb-wrap.rec-thumb{height:auto;width:100%;aspect-ratio:1;background:#f7f8f6;border:none;padding:15%;flex:none}
-.thumb-wrap .thumb{mix-blend-mode:multiply}
+.c-row>.thumb-wrap,.rec-card .thumb-wrap.rec-thumb{height:auto;width:100%;aspect-ratio:1;background:#fff;border:1px solid #eff0ed;padding:15%;flex:none;contain:layout paint}
 .thumb-wrap.noimg:after,.cart-item-thumb .thumb-wrap.noimg:after{content:"사진 준비 중";font-size:12px}
 .wish{position:absolute;top:5px;right:6px;width:37px;height:37px;display:grid;place-items:center;z-index:1}
 .wish[aria-pressed=true] .ico{fill:#ff5471;color:#ff5471}

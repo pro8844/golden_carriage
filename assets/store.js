@@ -8,7 +8,7 @@ function paintCharacter() {
   document.querySelectorAll('.character').forEach(img => img.src = characterUrl());
   document.querySelector('link[rel="icon"]').href = characterUrl();
   byId('choiceGrid').innerHTML = Object.entries(characters).map(([key,name]) =>
-    `<button data-choice="${key}" aria-pressed="${key === character}"><img src="assets/${key}.webp" alt="">${name}</button>`).join('');
+    `<button data-choice="${key}" aria-pressed="${key === character}"><img loading="lazy" decoding="async" src="assets/${key}.webp" alt="">${name}</button>`).join('');
 }
 paintCharacter();
 byId('choiceGrid').onclick = e => {
@@ -151,8 +151,7 @@ function restoreStorePage(index) {
   if (unlocked) {
     catsAll = page.catsAll;
     selectedCats = new Set(page.categories);
-    // renderProducts는 호출할 때 한 페이지를 추가합니다.
-    displayedCount = Math.max(0, page.count - ITEMS_PER_PAGE);
+    displayedCount = page.count;
     applyFiltersAndSort();
   }
   window.scrollTo(0, page.y);

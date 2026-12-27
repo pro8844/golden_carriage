@@ -9,6 +9,13 @@
   <link rel="apple-touch-icon" href="icon-192.png?v=5">
   <meta name="theme-color" content="#ffffff">
   <script>
+    // 기억한 기기에서는 화면 구성과 동시에 상품 버전 확인을 시작한다.
+    const KEY_STORE = 'hm_key_v1';
+    const fetchMeta = () => fetch('data/meta.json', {cache:'no-store'}).then(r => r.json());
+    let initialMeta;
+    try {
+      if (localStorage.getItem(KEY_STORE)) initialMeta = fetchMeta().catch(() => null);
+    } catch (_) {}
     // 할로윈(10/20~11/1) · 크리스마스(11/25~12/31) 기간에는 자동으로 테마가 바뀌어요.
     // 미리보기: ?theme=halloween / ?theme=christmas / ?theme=autumn
     (function () {
@@ -32,7 +39,7 @@
     })();
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
       --color-bg:#fff; --color-fg:#20211f; --color-border:#e6e8e5;
@@ -1083,7 +1090,7 @@
     .zoom-cmp b { color: var(--color-maple); }
     .zoom-cmp a { color: inherit; }
   </style>
-  <link rel="stylesheet" href="assets/store.css?v=5.1.0">
+  <link rel="stylesheet" href="assets/store.css?v=5.1.2">
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -1313,7 +1320,7 @@
     // ========== CONFIG ==========
     let ORDER_PHONE = '';   // 암호화된 데이터에서 불러옴
     let ORDER_NAME = '';    // 암호화된 데이터에서 불러옴
-    const APP_VERSION = 'v5.1.1';      // 화면 아래 모퉁이에 표시되는 버전
+    const APP_VERSION = 'v5.1.2';      // 화면 아래 모퉁이에 표시되는 버전
     const APP_BUILD = '2026-12-27';
 
     // ---- 소주·맥주 박스 주문 규칙 (직접 고쳐 쓰는 표) ----
@@ -1389,14 +1396,14 @@
     async function init() {
       // Load products
       try {
-        const data = await decryptFile('data/p.bin');
+        const [data, tg] = await Promise.all([
+          decryptFile('data/p.bin'),
+          decryptFile('data/tg.bin').catch(() => null)
+        ]);
         ORDER_PHONE = (data.config && data.config.phone) || '';
         ORDER_NAME = (data.config && data.config.name) || '';
         // 텔레그램 봇 설정(있으면 웹 화면에서 바로 전송)
-        try {
-          const tg = await decryptFile('data/tg.bin');
-          if (tg && tg.token && tg.chat) TG = { token: tg.token, chats: [].concat(tg.chat).map(String) };
-        } catch (_) { TG = null; }
+        TG = tg && tg.token && tg.chat ? { token: tg.token, chats: [].concat(tg.chat).map(String) } : null;
         applySendMode();
         // 담배는 제외
         allProducts = (data.items || []).filter(i => i.c !== '담배');
@@ -1407,8 +1414,6 @@
         throw new Error('catalog');
       }
 
-      // Build search cache
-      buildSearchCache();
       itemById = new Map(allProducts.map(i => [i.id, i]));
       matchPicks(allProducts);
       loadRec();
@@ -1467,6 +1472,7 @@
       verEl.textContent = APP_VERSION + ' · ' + APP_BUILD;
 
       storeReady();
+      if ('requestIdleCallback' in window) requestIdleCallback(buildSearchCache);
     }
 
     // 분류 버튼(체크박스 시트) 준비
@@ -1662,20 +1668,17 @@
       ['엠앤엠즈', '엠엔엠즈', 'mnm', 'm&m']
     ];
 
-    // Precompute normalized fields for each product for speed
-    let productSearchCache = [];
-
+    // 첫 화면 이후 여유가 생기면 준비하고, 그 전에 검색하면 즉시 준비한다.
     function buildSearchCache() {
-      productSearchCache = allProducts.map(item => ({
-        id: item.id,
+      if (cacheById) return;
+      cacheById = new Map(allProducts.map(item => [item.id, {
         norm_n: normalize(item.n),
         norm_v: normalize(item.v),
         norm_s: normalize(item.s),
         norm_q: normalize(item.q),
         norm_c: normalize(item.c),
-        chosung_n: getChosung(item.n.replace(/\s+/g, '')),
-        original_c: item.c
-      }));
+        chosung_n: getChosung(item.n.replace(/\s+/g, ''))
+      }]));
     }
 
     // Normalized synonym groups (built once)
@@ -1708,7 +1711,7 @@
     }
 
     function smartSearch(query, item) {
-      if (!cacheById) cacheById = new Map(productSearchCache.map(c => [c.id, c]));
+      if (!cacheById) buildSearchCache();
       const cache = cacheById.get(item.id);
       if (!cache) return false;
       const tokens = query.split(/\s+/).filter(t => t);
@@ -1780,69 +1783,92 @@
 
 
     // ---- 분류별 암호화 미리보기 + 화면에 가까운 상품의 원본 ----
-    const cardPhotos = '#productList .thumb-wrap, #recBox .thumb-wrap';
     const photoQueue = new Set();
-    let activePhotos = 0;
+    const preparedPhotos = [];
+    let activePhotos = 0, photoFrame = 0, scrollTimer = 0;
     const photoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       for (const {target, isIntersecting} of entries) {
-        if (isIntersecting && target.isConnected) photoQueue.add(target);
-        else photoQueue.delete(target);
+        if (isIntersecting && target.isConnected) {
+          fillPreview(target);
+          photoQueue.add(target);
+        } else {
+          photoQueue.delete(target);
+        }
       }
-      loadVisiblePhotos();
-    }, {rootMargin: '180px 0px'}) : null;
+      schedulePhotos();
+    }, {rootMargin: '280px 0px'}) : null;
 
     function originalUrl(id) {
       return 'https://www.welfare.mil.kr/shop/imgView.do?p_code=' + encodeURIComponent(id) + '&type=1';
     }
 
-    function watchCardPhotos() {
-      if (!photoObserver) return;
-      photoObserver.disconnect();
-      photoQueue.clear();
-      document.querySelectorAll(cardPhotos).forEach(el => {
-        if (!el.dataset.original) photoObserver.observe(el);
-      });
+    // 세로 스크롤과 추천 목록의 가로 스크롤 중에는 원본 요청과 화면 교체를 미룬다.
+    function pausePhotos() {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        scrollTimer = 0;
+        schedulePhotos();
+      }, 120);
     }
+    window.addEventListener('scroll', pausePhotos, {passive:true});
+    document.getElementById('recBox').addEventListener('scroll', pausePhotos, {capture:true, passive:true});
 
-    function loadVisiblePhotos() {
-      // 빠르게 스크롤할 때 지나간 상품은 대기열에서 빼고 동시 요청을 제한한다.
-      for (const el of photoQueue) {
-        if (activePhotos >= 4) break;
-        photoQueue.delete(el);
-        if (!el.isConnected || el.dataset.original) continue;
-        photoObserver.unobserve(el);
-        el.dataset.original = 'loading';
-        activePhotos++;
-        const img = new Image();
-        img.className = 'thumb';
-        img.alt = '';
-        img.decoding = 'async';
-        img.fetchPriority = 'low';
-        img.referrerPolicy = 'no-referrer';
-        const timer = setTimeout(() => { img.removeAttribute('src'); finish(false); }, 15000);
-        function finish(ok) {
-          clearTimeout(timer);
-          img.onload = img.onerror = null;
-          const preview = el.querySelector('img');
-          const size = preview ? Math.max(preview.naturalWidth, preview.naturalHeight) : 0;
-          if (ok && el.isConnected && Math.max(img.naturalWidth, img.naturalHeight) > Math.max(96, size)) {
-            el.dataset.done = '1';
-            el.dataset.original = 'ready';
-            el.classList.remove('noimg');
-            el.replaceChildren(img);
-          } else {
-            el.dataset.original = 'fallback';
-          }
-          activePhotos--;
-          loadVisiblePhotos();
-        }
-        img.onload = () => finish(true);
-        img.onerror = () => finish(false);
-        img.src = originalUrl(el.dataset.id);
+    function schedulePhotos() {
+      if (!scrollTimer && !photoFrame && (preparedPhotos.length || photoQueue.size)) {
+        photoFrame = requestAnimationFrame(updatePhotos);
       }
     }
 
-    const thumbChunks = {};   // 분류번호 -> {id: dataURL} | 'loading' | 'fail'
+    function updatePhotos() {
+      photoFrame = 0;
+      if (scrollTimer) return;
+      // 한 프레임에 한 장만 교체한다. 기존 이미지는 원본 디코딩이 끝날 때까지 유지한다.
+      if (preparedPhotos.length) {
+        const {el, img} = preparedPhotos.shift();
+        if (el.isConnected) {
+          el.dataset.done = '1';
+          el.classList.remove('noimg');
+          el.replaceChildren(img);
+        }
+        if (preparedPhotos.length) schedulePhotos();
+      }
+      for (const el of photoQueue) {
+        if (activePhotos + preparedPhotos.length >= 3) break;
+        photoQueue.delete(el);
+        if (!el.isConnected || el.dataset.original) continue;
+        photoObserver.unobserve(el);
+        el.dataset.original = '1';
+        loadOriginal(el);
+      }
+    }
+
+    async function loadOriginal(el) {
+      activePhotos++;
+      const img = new Image();
+      img.className = 'thumb';
+      img.alt = '';
+      img.decoding = 'async';
+      img.fetchPriority = 'low';
+      img.referrerPolicy = 'no-referrer';
+      const timer = setTimeout(() => img.removeAttribute('src'), 15000);
+      try {
+        img.src = originalUrl(el.dataset.id);
+        await img.decode();
+        const preview = el.querySelector('img');
+        const size = preview ? Math.max(preview.naturalWidth, preview.naturalHeight) : 0;
+        if (el.isConnected && Math.max(img.naturalWidth, img.naturalHeight) > Math.max(96, size)) {
+          preparedPhotos.push({el, img});
+        }
+      } catch (_) {
+        // 연결 실패 또는 시간 초과 시 미리보기 유지
+      } finally {
+        clearTimeout(timer);
+        activePhotos--;
+        schedulePhotos();
+      }
+    }
+
+    const thumbChunks = {};   // 분류별 요청을 공유하고 완료된 미리보기를 재사용
     function thumbKey(c) { return DATA_CATS.indexOf(c); }
     function setThumb(el, src) {
       el.dataset.done = '1';
@@ -1854,29 +1880,39 @@
       img.src = src;
       el.appendChild(img);
     }
+    async function fillPreview(el) {
+      if (el.dataset.done || el.dataset.pending) return;
+      el.dataset.pending = '1';
+      const k = thumbKey(el.dataset.c);
+      if (!thumbChunks[k]) {
+        thumbChunks[k] = decryptFile('data/t' + k + '.bin')
+          .catch(() => null)
+          .then(chunk => (thumbChunks[k] = chunk || 'fail'));
+      }
+      const chunk = await thumbChunks[k];
+      if (!el.isConnected || el.dataset.done) return;
+      const src = chunk === 'fail'
+        ? (photoObserver && el.closest('#productList, #recBox') ? null : originalUrl(el.dataset.id))
+        : chunk[el.dataset.id];
+      setThumb(el, src);
+    }
     function fillThumbs() {
-      document.querySelectorAll('.thumb-wrap:not([data-done])').forEach(el => {
-        const k = thumbKey(el.dataset.c);
-        const ch = thumbChunks[k];
-        if (ch === 'loading') return;
-        if (ch === 'fail') return setThumb(el, photoObserver && el.matches(cardPhotos) ? null : originalUrl(el.dataset.id));
-        if (ch) return setThumb(el, ch[el.dataset.id]);
-        thumbChunks[k] = 'loading';
-        decryptFile('data/t' + k + '.bin')
-          .then(m => { thumbChunks[k] = m; })
-          .catch(() => { thumbChunks[k] = 'fail'; })
-          .finally(fillThumbs);
-      });
+      document.querySelectorAll('#zoomImageArea .thumb-wrap, #cartItems .thumb-wrap, #historyBody .thumb-wrap').forEach(fillPreview);
     }
 
-    function renderProducts() {
+    function renderProducts(append = false) {
       const list = document.getElementById('productList');
-      list.innerHTML = '';
-
-      const limit = Math.min(displayedCount + ITEMS_PER_PAGE, filteredProducts.length);
-      const batch = filteredProducts.slice(0, limit);
-
-      let lastCategory = null;
+      const fragment = document.createDocumentFragment();
+      if (!append) {
+        photoObserver?.disconnect();
+        photoQueue.clear();
+        preparedPhotos.length = 0;
+        list.replaceChildren();
+      }
+      const start = append ? displayedCount : 0;
+      const limit = Math.min(append ? start + ITEMS_PER_PAGE : Math.max(displayedCount, ITEMS_PER_PAGE), filteredProducts.length);
+      const batch = filteredProducts.slice(start, limit);
+      let lastCategory = start ? filteredProducts[start - 1].c : null;
       const categoryCounts = {};
       filteredProducts.forEach(item => {
         categoryCounts[item.c] = (categoryCounts[item.c] || 0) + 1;
@@ -1889,7 +1925,7 @@
           const header = document.createElement('div');
           header.className = 'category-header';
           header.textContent = `${item.c} · ${categoryCounts[item.c]}개`;
-          list.appendChild(header);
+          fragment.appendChild(header);
         }
 
         const qty = cart[item.id] || 0;
@@ -1932,10 +1968,15 @@
             </div>
           </div>
         `;
-        list.appendChild(card);
+        fragment.appendChild(card);
       });
-      fillThumbs();
-      watchCardPhotos();
+      const photos = [...fragment.querySelectorAll('.thumb-wrap')];
+      if (!append) photos.push(...document.querySelectorAll('#recBox:not([hidden]) .thumb-wrap'));
+      list.appendChild(fragment);
+      for (const el of photos) {
+        if (photoObserver) photoObserver.observe(el);
+        else fillPreview(el);
+      }
 
       // Result count
       const count = filteredProducts.length;
@@ -1946,10 +1987,7 @@
       if (limit < filteredProducts.length) {
         moreBtn.style.display = 'block';
         moreBtn.textContent = `더 보기 (${limit}/${count})`;
-        moreBtn.onclick = () => {
-          displayedCount = limit;
-          renderProducts();
-        };
+        moreBtn.onclick = () => renderProducts(true);
       } else {
         moreBtn.style.display = 'none';
       }
@@ -2380,7 +2418,7 @@
     function getThumbSrc(item) {
       const k = thumbKey(item.c);
       const ch = thumbChunks[k];
-      if (ch && ch !== 'loading' && ch !== 'fail') {
+      if (ch && !(ch instanceof Promise) && ch !== 'fail') {
         return ch[item.id];
       }
       return null;
@@ -3442,12 +3480,11 @@
     // Start
     // ===== 비밀번호 잠금 (AES-GCM, PBKDF2-SHA256) =====
     let CRYPTO_KEY = null;
-    const KEY_STORE = 'hm_key_v1';
     const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const b64e = a => btoa(String.fromCharCode(...new Uint8Array(a)));
     let ENC_META = null;
     async function loadMeta() {
-      if (!ENC_META) ENC_META = await (await fetch('data/meta.json', { cache: 'no-store' })).json();
+      if (!ENC_META) ENC_META = (await initialMeta) || await fetchMeta();
       return ENC_META;
     }
     async function deriveKey(pw) {
@@ -3498,8 +3535,8 @@
       location.reload();
     }
   </script>
-  <script src="assets/picks.js?v=5.1.0"></script>
-  <script src="assets/store.js?v=5.0.1"></script>
+  <script src="assets/picks.js?v=5.1.2"></script>
+  <script src="assets/store.js?v=5.1.2"></script>
   <script src="assets/orders.js"></script>
   <script>
     (async () => {

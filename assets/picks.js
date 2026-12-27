@@ -44,10 +44,14 @@ const picksById = new Map();
 function matchPicks(products) {
   const key = s => String(s || '').normalize('NFKC').toLowerCase().replace(/\s+/g, '');
   picksById.clear();
+  const candidates = new Map(monthlyPicks.map(pick => [key(pick.name), []]));
+  for (const product of products) {
+    const name = key((product.n || '').replace(/^\((영외|동계)\)\s*/, ''));
+    candidates.get(name)?.push(product);
+  }
   for (const pick of monthlyPicks) {
-    const item = products.find(it =>
-      it.p > 0 && key((it.n || '').replace(/^\((영외|동계)\)\s*/, '')) === key(pick.name) &&
-      key(it.s) === key(pick.size) && (!pick.vendor || key(it.v) === key(pick.vendor)));
+    const item = candidates.get(key(pick.name)).find(it =>
+      it.p > 0 && key(it.s) === key(pick.size) && (!pick.vendor || key(it.v) === key(pick.vendor)));
     if (item) picksById.set(item.id, pick);
   }
 }
@@ -109,5 +113,4 @@ function renderRec() {
       <button type="button" onclick="movePicks(1)" aria-label="다음 추천 상품"><svg class="ico"><use href="#arrow"/></svg></button>
     </div>
   </div><div class="rec-row">${cards}</div>${note}`;
-  fillThumbs();
 }
