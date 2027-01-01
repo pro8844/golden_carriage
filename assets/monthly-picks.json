@@ -11,7 +11,7 @@
       "sku": "cafe24_fourco_1_331",
       "listing": "콜라겐 아이크림 부활초 튜브",
       "require": "30ml",
-      "checked": "2026-12-27"
+      "checked": "2027-01-01"
     }
   },
   {
@@ -33,11 +33,12 @@
     "reason": "가방에 쏙 넣고 다니며 손을 씻은 뒤 향까지 즐겨 보세요.",
     "offer": {
       "shop": "스카이보틀",
-      "price": 11000,
+      "price": 9000,
       "url": "https://skybottle.co.kr/product/화이트레인-퍼퓸-핸드크림-50ml/512/category/53/display/1/",
       "sku": "cafe24_skybottleadmin_1_512",
       "listing": "화이트레인 퍼퓸 핸드크림 50ml",
-      "checked": "2026-12-27"
+      "checked": "2027-01-01",
+      "until": "2027-01-31"
     }
   },
   {
@@ -54,7 +55,7 @@
       "url": "https://www.kurly.com/goods/1000935873",
       "sku": "1000935873",
       "listing": "[담터] 생강차 플러스 (15g X 15개)",
-      "checked": "2026-12-27"
+      "checked": "2027-01-01"
     }
   },
   {
@@ -81,7 +82,7 @@
       "url": "https://www.kurly.com/goods/1001054161",
       "sku": "1001054161",
       "listing": "[엘라스틴] 아미노펩타이드 트리트먼트 300ml 2종 (택1)",
-      "checked": "2026-12-27"
+      "checked": "2027-01-01"
     }
   },
   {
@@ -120,7 +121,7 @@
       "url": "https://cellfusionc.co.kr/product/포어-썬-클렌징-폼-150ml/359",
       "sku": "cafe24_cellfusionc2023_1_359",
       "listing": "포어 썬 클렌징 폼 150ml",
-      "checked": "2026-12-27"
+      "checked": "2027-01-01"
     }
   },
   {
@@ -146,7 +147,7 @@
       "url": "https://www.kurly.com/goods/1000622728",
       "sku": "1000622728",
       "listing": "[뉴트로지나] 인텐스 리페어 시카 핸드크림 56g",
-      "checked": "2026-12-27"
+      "checked": "2027-01-01"
     }
   },
   {
@@ -174,7 +175,7 @@
       "sku": "1000128892",
       "listing": "[플르부아] 핸드크림 30ml 4종 (택1)",
       "require": "플로럴머스크",
-      "checked": "2026-12-27"
+      "checked": "2027-01-01"
     }
   }
 ]
